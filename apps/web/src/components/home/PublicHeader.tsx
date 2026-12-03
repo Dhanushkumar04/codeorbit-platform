@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Activity,
+  BookMarked,
   BookOpen,
   Code2,
   Database,
@@ -20,6 +21,7 @@ import {
 const NAV_ITEMS = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/learn', label: 'Learning', icon: BookOpen, matchPrefix: '/learn' },
+  { href: '/reference', label: 'Reference', icon: BookMarked, matchPrefix: '/reference' },
   { href: '/compiler/python', label: 'Compiler', icon: Terminal, matchPrefix: '/compiler' },
   { href: '/sql', label: 'SQL IDE', icon: Database, matchPrefix: '/sql' },
   { href: '/playground/web', label: 'Web Playground', icon: Globe, matchPrefix: '/playground' },

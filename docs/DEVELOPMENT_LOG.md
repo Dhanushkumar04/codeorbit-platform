@@ -47,3 +47,10 @@
 - Added live tutorial search, chapter accordion + mobile drawer, on-page TOC, `localStorage` progress tracking (`useLearningProgressStore`), runnable examples via `/api/execute`, and `Visualize Execution` handoff to `/visualizer` for Python & JS.
 - Updated homepage `Learning` nav link and added `LearningSection` to `/`.
 - Verified with `tsc --noEmit`, `eslint`, `next build`, 48/48 Vitest tests, and live browser E2E execution across all 5 languages.
+
+## Phase 9 — Programming Reference Documentation Platform
+- Added `ReferenceEntrySchema`, `ReferenceLanguageOverview`, and `ReferenceSearchResult` in `packages/shared/src/references.ts`.
+- Authored 125 verified reference entries across Python (`35`), JavaScript (`30`), C (`20`), C++ (`20`), and Java (`20`) in `apps/web/src/lib/references/content/`.
+- Built `/reference`, `/reference/[language]`, and `/reference/[language]/[slug]` routes with global/scoped search, categorized sidebar, syntax/parameters/return-value tables, `InteractiveLessonExample` execution, related references, related tutorials, and official documentation links.
+- Integrated `Reference` navigation into `PublicHeader.tsx`, `PublicFooter.tsx`, `LearnDashboard.tsx`, and `ReferenceSection.tsx` on `/`.
+- Verified with `tsc --noEmit`, `eslint`, `next build` (147 static pages), 55/55 Vitest tests across 14 test files, and live browser E2E execution across all 5 languages.

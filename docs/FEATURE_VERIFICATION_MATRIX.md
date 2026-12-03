@@ -39,3 +39,4 @@
 | F-30 | Classrooms, Assignments & ZIP Import | Institution | `INSTITUTION` | `/institution/[org]/classrooms` | `/api/classrooms/*` | `classrooms`, `assignments`, `assignment_submissions` | Not Tested | Research Complete |
 | F-31 | Institutional Analytics & LMS Sync | Institution | `INSTITUTION` | `/institution/[org]/reports` | `/api/lms/*` | `lms_integrations`, `audit_logs` | Not Tested | Research Complete |
 | F-32 | Admin Panel (Users, Content, Health) | Admin | `SHARED` | `/admin/*` | `/api/admin/*` | All tables + `audit_logs` | Not Tested | Research Complete |
+| F-33 | Programming Reference Platform (125 entries, 5 languages, search, runnable examples) | Free | `FREE` | `/reference`, `/reference/[language]`, `/reference/[language]/[slug]` | `/api/execute`, `/api/visualize` | Static TypeScript catalog + `ReferenceEntrySchema` | Tested | Phase 9 Complete |

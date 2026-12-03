@@ -37,6 +37,11 @@ export function PublicFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/reference" className="hover:text-indigo-500">
+                  Programming Reference
+                </Link>
+              </li>
+              <li>
                 <Link href="/compiler/python" className="hover:text-indigo-500">
                   Online Compiler
                 </Link>

@@ -26,3 +26,7 @@
 
 5. **AI Tutor (sensAI) & AI Lab:**
    - Requires a configured server-side LLM API key (e.g., Gemini / OpenAI / Anthropic). Without an API key in environment config, AI endpoints will return a clear "AI provider not configured" status rather than fabricating responses.
+
+9. **Programming Reference Scope (Phase 9):**
+   - Covers 125 core API/language entries across Python (35), JavaScript (30), C (20), C++ (20), and Java (20); PHP, TypeScript, C#, Go, and Rust reference catalogs are not yet authored.
+   - Reference search uses in-memory weighted substring matching across names, slugs, keywords, categories, and descriptions rather than a full-text search index.
