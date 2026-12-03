@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Activity,
+  BookOpen,
   Code2,
   Database,
   Globe,
@@ -18,6 +19,7 @@ import {
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home', icon: Home },
+  { href: '/learn', label: 'Learning', icon: BookOpen, matchPrefix: '/learn' },
   { href: '/compiler/python', label: 'Compiler', icon: Terminal, matchPrefix: '/compiler' },
   { href: '/sql', label: 'SQL IDE', icon: Database, matchPrefix: '/sql' },
   { href: '/playground/web', label: 'Web Playground', icon: Globe, matchPrefix: '/playground' },
@@ -80,16 +82,6 @@ export function PublicHeader() {
                 </Link>
               );
             })}
-
-            <span
-              title="Tutorials and structured learning paths are planned for a future phase"
-              className="ml-1 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-400 dark:text-slate-500 cursor-default"
-            >
-              <span>Learning</span>
-              <span className="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
-                Soon
-              </span>
-            </span>
           </nav>
         </div>
 
@@ -153,12 +145,6 @@ export function PublicHeader() {
               </Link>
             );
           })}
-          <div className="flex items-center justify-between px-3 py-2 text-sm text-slate-400">
-            <span>Learning</span>
-            <span className="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold uppercase">
-              Soon
-            </span>
-          </div>
         </nav>
       )}
     </header>

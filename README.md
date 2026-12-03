@@ -2,8 +2,9 @@
 
 Independent Programiz-inspired programming education platform built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **Monaco Editor**.
 
-## Current Milestone: Phase 7 — Public Homepage + 4 Interactive Coding Workspaces
-- **Public Homepage (`/`):** Responsive landing page, sticky header with mobile drawer, Light/Dark theme toggle, 5 tool showcase cards, 10-language compiler directory, getting-started example, and SEO metadata.
+## Current Milestone: Phase 8 — Public Homepage + Tutorial Platform + 4 Coding Workspaces
+- **Public Homepage (`/`):** Responsive landing page, sticky header with mobile drawer, Light/Dark theme toggle, 5 tool showcase cards, 5 tutorial tracks, 10-language compiler directory, and SEO metadata.
+- **Tutorial Platform (`/learn`, `/learn/[language]/[slug]`):** 62 lessons across Python (`25`), C (`9`), C++ (`9`), Java (`9`), and JavaScript (`10`) with live search, local progress tracking, runnable examples, and Visualizer handoff.
 - **Programming Console (`/compiler/[language]`):** Python (`3.12.5`), C (`GCC 14.1.0`), C++ (`G++ 14.1.0`), Java (`OpenJDK 13.0.1`), JavaScript (`Node.js 22.08.0`), PHP (`8.3.11`), TypeScript (`5.6.2`), C# (`Mono 6.6.0.161`), Go (`1.23.5`), Rust (`1.85.0`).
 - **SQL Online IDE (`/sql`):** 3-pane SQLite 3 workspace with Database Explorer, 5-table sample DB, Monaco SQL autocomplete, multi-statement execution, and per-session isolation.
 - **Multi-File Web Playground (`/playground/web` & `/playground/web/project/[id]`):** Nested file explorer, multi-tab Monaco editor, 5 multi-file templates, ZIP import/export, SQLite project persistence, shareable read-only/private URLs, `sandbox="allow-scripts"` preview, and validated `postMessage` console.

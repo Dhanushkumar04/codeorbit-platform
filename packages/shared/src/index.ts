@@ -4,3 +4,4 @@ export * from './sql';
 export * from './webPlayground';
 export * from './multiFilePlayground';
 export * from './visualizer';
+export * from './tutorials';

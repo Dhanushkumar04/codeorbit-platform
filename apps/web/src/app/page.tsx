@@ -1,6 +1,7 @@
 import { PublicHeader } from '@/components/home/PublicHeader';
 import { HeroSection } from '@/components/home/HeroSection';
 import { ToolsShowcase } from '@/components/home/ToolsShowcase';
+import { LearningSection } from '@/components/home/LearningSection';
 import { LanguagesSection } from '@/components/home/LanguagesSection';
 import { BenefitsAndSteps } from '@/components/home/BenefitsAndSteps';
 import { GettingStartedExample } from '@/components/home/GettingStartedExample';
@@ -13,6 +14,7 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection />
         <ToolsShowcase />
+        <LearningSection />
         <LanguagesSection />
         <BenefitsAndSteps />
         <GettingStartedExample />

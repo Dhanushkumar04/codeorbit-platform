@@ -32,6 +32,11 @@ export function PublicFooter() {
             </h3>
             <ul className="mt-3 space-y-2 text-xs">
               <li>
+                <Link href="/learn" className="hover:text-indigo-500">
+                  Programming Tutorials
+                </Link>
+              </li>
+              <li>
                 <Link href="/compiler/python" className="hover:text-indigo-500">
                   Online Compiler
                 </Link>

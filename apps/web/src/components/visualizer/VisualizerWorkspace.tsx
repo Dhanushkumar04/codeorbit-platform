@@ -16,8 +16,29 @@ export function VisualizerWorkspace() {
     isPlaying,
     speedMs,
     error,
+    setLanguage,
+    loadExample,
     stepInto,
   } = useVisualizerStore();
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem('codeorbit_visualizer_handoff');
+      if (!raw) return;
+      sessionStorage.removeItem('codeorbit_visualizer_handoff');
+      const parsed = JSON.parse(raw) as { language?: string; code?: string };
+      if (
+        (parsed.language === 'python' || parsed.language === 'javascript') &&
+        typeof parsed.code === 'string' &&
+        parsed.code.trim().length > 0
+      ) {
+        setLanguage(parsed.language);
+        loadExample(parsed.code);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [setLanguage, loadExample]);
 
   useEffect(() => {
     if (!isPlaying) return;

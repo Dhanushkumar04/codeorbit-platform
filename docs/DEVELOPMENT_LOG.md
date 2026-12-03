@@ -41,3 +41,9 @@
 - Built responsive public homepage at `/` (`PublicHeader`, `HeroSection`, `ToolsShowcase`, `LanguagesSection`, `BenefitsAndSteps`, `GettingStartedExample`, `PublicFooter`) with SEO/OpenGraph/Twitter metadata and `prefers-reduced-motion` support.
 - Added Home links on all 4 tool headers and `@custom-variant dark` in `globals.css` for Tailwind v4 theme toggling.
 - Verified with `tsc --noEmit`, `eslint`, `next build`, 41/41 Vitest tests, and live browser E2E testing at `1440x900` and `375x812`.
+
+## 2026-12-03 — Phase 8: Programming Tutorial & Learning Platform (`feature/tutorial-platform`)
+- Built `/learn`, `/learn/[language]`, and `/learn/[language]/[slug]` with 62 complete lessons (`Python` 25, `C` 9, `C++` 9, `Java` 9, `JavaScript` 10).
+- Added live tutorial search, chapter accordion + mobile drawer, on-page TOC, `localStorage` progress tracking (`useLearningProgressStore`), runnable examples via `/api/execute`, and `Visualize Execution` handoff to `/visualizer` for Python & JS.
+- Updated homepage `Learning` nav link and added `LearningSection` to `/`.
+- Verified with `tsc --noEmit`, `eslint`, `next build`, 48/48 Vitest tests, and live browser E2E execution across all 5 languages.

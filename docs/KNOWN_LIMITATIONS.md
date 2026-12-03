@@ -18,8 +18,10 @@
    - JavaScript visualizer does not trace `async`/`await`, generators, `class` methods, or arrow-function call-stack frames; Python visualizer does not trace multi-threaded code or interactive `input()` prompts mid-trace.
    - Trace output is capped at `250` events per run (`truncated: true` if exceeded).
 
-4. **Homepage & Navigation Scope (Phase 7):**
-   - `Learning` navigation item is marked `"Soon"` because tutorials, references, authentication, PRO courses, and AI tutor are deferred to subsequent phases.
+4. **Homepage, Navigation & Tutorial Scope (Phase 8):**
+   - Learning progress (`completedLessonIds`, `recentLessons`) is stored in browser `localStorage` and does not sync across devices until user authentication is implemented.
+   - Tutorial catalog covers 5 languages (`Python` 25 complete beginner-to-intermediate lessons; `C` 9, `C++` 9, `Java` 9, `JavaScript` 10 core foundation lessons). Additional languages and reference libraries remain for future phases.
+   - `JavaScript DOM Basics` example is marked illustrative-only in the Node.js runner because Node.js has no browser DOM (use `/playground/web` for live DOM execution).
    - Canonical URL is omitted from `metadata` until a production domain is configured.
 
 5. **AI Tutor (sensAI) & AI Lab:**

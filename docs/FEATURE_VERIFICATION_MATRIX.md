@@ -15,8 +15,8 @@
 | F-06 | SQL 3-Pane IDE & Sample DB (`/sql`, SQLite 3) | Compilers | `FREE` | `/sql` | `/api/sql/*` (`node:sqlite`) | Session `:memory:` SQLite | Passed (9 Vitest) | Verified |
 | F-07 | HTML/CSS/JS Live Web Playground (`/playground/web`) | Compilers | `FREE` | `/playground/web` | Client sandboxed iframe (`allow-scripts`) | `localStorage` prefs | Passed (6 Vitest + Live Browser) | Verified |
 | F-08 | Code Sharing & Multi-File Cloud Projects (`/playground/web/project/[id]`) | Playground | `SHARED` | `/playground/web/project/[projectId]` | `/api/projects*` (SQLite) | `projects.db` (`node:sqlite`) | Passed (8 Vitest) | Verified |
-| F-09 | 17-Track Programming Tutorials | Tutorials | `FREE` | `/tutorials/[language]/[slug]` | `/api/tutorials` | `tutorials`, `tutorial_lessons` | Not Tested | Research Complete |
-| F-10 | Runnable Lesson Examples & TOC | Tutorials | `FREE` | `/tutorials/[language]/[slug]` | `/api/execute` | `tutorial_examples` | Not Tested | Research Complete |
+| F-09 | 5-Track Programming Tutorials (`/learn`, 62 lessons: Python 25, C 9, C++ 9, Java 9, JS 10) | Tutorials | `FREE` | `/learn/[language]/[slug]` | Static content + Search | `localStorage` progress | Passed (7 Vitest + Live Browser) | Verified |
+| F-10 | Runnable Lesson Examples, TOC & Visualizer Handoff | Tutorials | `FREE` | `/learn/[language]/[slug]` | `/api/execute` | Not required | Passed (Vitest + Live 5 Langs) | Verified |
 | F-11 | Searchable Reference Materials | References | `FREE` | `/tutorials/[language]/references` | `/api/references` | `reference_entries` | Not Tested | Research Complete |
 | F-12 | Categorized Example Libraries | Examples | `FREE` | `/tutorials/[language]/examples` | `/api/examples` | `code_examples` | Not Tested | Research Complete |
 | F-13 | Interactive Code Visualizer (Python & JavaScript) | Visualizer | `SHARED` | `/visualizer` | `/api/visualize` (Judge0 CE) | Not required | Passed (9 Vitest + Live Browser) | Verified |
