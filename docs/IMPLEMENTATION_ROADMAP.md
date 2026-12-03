@@ -1,0 +1,22 @@
+# Implementation Roadmap (CodeOrbit)
+
+The platform will be built incrementally across three testable layers (Free -> PRO -> Institutional), with verification gates after every phase.
+
+| Phase | Scope | Layer | Complexity |
+|---|---|---|---|
+| **Phase 0** | REA Research, Inventories, Matrices, Architecture & Roadmap | Research | Complete |
+| **Phase 1** | Monorepo setup (`apps/web`, `apps/execution-worker`, `packages/*`), Prisma schema, migrations, seed, Design System + Light/Dark theme | Foundation | Medium |
+| **Phase 2** | Public Homepage, Mega-menus, Global Search, Responsive Mobile Nav, Footer | Layer 1 (Free) | Low–Medium |
+| **Phase 3** | Tutorials (17 tracks), Reference Materials, Example Libraries, Runnable snippets, TOC | Layer 1 (Free) | Medium |
+| **Phase 4** | Isolated Execution Worker (Wave 1: Python, JS, TS, SQL 3-pane, HTML/CSS/JS 3-pane) + Compiler UI + Share Shortlinks | Layer 1 (Free) | High |
+| **Phase 5** | User Authentication, Dashboard (real DB stats), Bookmarks, Profile & Settings | Shared | Medium |
+| **Phase 6** | Entitlement Engine (`FREE`, `FREE_TRIAL`, `PRO`), Course Catalog + Filters, Learning Paths, Split-Screen Interactive Lessons | Layer 2 (PRO) | High |
+| **Phase 7** | Coding Challenges (visible/hidden test runner), Skill Assessments/Quizzes, Interview Prep, Gamification (XP, Streaks, Leaderboards) | Layer 2 (PRO) | High |
+| **Phase 8** | Code Visualizer (Instrumented Python/JS/C trace engine, Call Stack & Memory Diagram, Step Timeline, `stdin` pause/resume) | Shared / PRO | High |
+| **Phase 9** | Multi-File Cloud Playground (`/playground`), Guided Portfolio Projects & Shareable Links, Certificates & `/verify/[id]` | Layer 2 (PRO) | High |
+| **Phase 10** | sensAI Contextual Coding Tutor + AI Lab (Prompting & RAG courses) + Rate/Quota Enforcement | Layer 2 (PRO) | Medium–High |
+| **Phase 11** | Expanded Compiler Languages (Wave 2 & 3: C, C++, Java, Go, Rust, C#, PHP, Swift, Kotlin, Ruby, R, Scala, Dart) | Layer 1 (Free) | Medium–High |
+| **Phase 12** | Institutional Module (Orgs, RBAC, Classrooms, Assignments, Replit ZIP Import, Analytics, LMS Adapter Architecture) | Layer 3 (Inst.) | High |
+| **Phase 13** | Admin Panel (Users, Content CMS, Execution Health, Audit Logs) | Admin | Medium |
+| **Phase 14** | Full QA, Security Audit, Performance/Accessibility Optimization, E2E Playwright Suite | Hardening | Medium |
+| **Phase 15** | Production Deployment Config & Optional Desktop Shell (Electron/Tauri) Packaging | Release | Medium |

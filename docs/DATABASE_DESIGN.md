@@ -1,0 +1,60 @@
+# Database Design Proposal (PostgreSQL + Prisma ORM)
+
+All content, user state, progress, entitlements, and institutional data are normalized in PostgreSQL with explicit primary keys, foreign keys, unique constraints, indexes, and `created_at`/`updated_at` timestamps.
+
+## 1. Identity, Auth & Subscriptions
+- `users` (`id`, `email` unique, `password_hash`, `role` [`USER`, `ADMIN`], `email_verified_at`, `deleted_at`, `created_at`, `updated_at`)
+- `profiles` (`id`, `user_id` FK unique, `username` unique, `display_name`, `avatar_url`, `bio`, `theme_preference`)
+- `sessions` (`id`, `user_id` FK, `token_hash` unique, `expires_at`, `ip_address`, `user_agent`)
+- `subscriptions` (`id`, `user_id` FK, `plan` [`FREE`, `PRO_MONTHLY`, `PRO_6M`, `PRO_ANNUAL`], `status` [`active`, `trialing`, `canceled`, `expired`], `trial_ends_at`, `current_period_end`, `provider_ref`)
+
+## 2. Languages, Tutorials, References & Examples (Free Layer)
+- `programming_languages` (`id`, `slug` unique, `name`, `extension`, `is_compiler_enabled`, `is_visualizer_enabled`, `is_tutorial_enabled`, `docker_image`, `default_code`)
+- `tutorials` (`id`, `language_id` FK, `slug` unique, `title`, `description`, `difficulty`, `is_published`)
+- `tutorial_lessons` (`id`, `tutorial_id` FK, `chapter_title`, `slug`, `title`, `content_mdx`, `order_index`, `is_published`)
+- `tutorial_examples` (`id`, `lesson_id` FK, `title`, `code`, `expected_output`, `is_runnable`, `order_index`)
+- `reference_categories` (`id`, `language_id` FK, `slug`, `name`, `description`)
+- `reference_entries` (`id`, `category_id` FK, `slug`, `name`, `syntax`, `parameters_json`, `return_value`, `examples_json`)
+- `code_examples` (`id`, `language_id` FK, `category_name`, `slug`, `title`, `code`, `expected_output`, `explanation_mdx`)
+
+## 3. Courses, Paths, Projects & Assessments (PRO Layer)
+- `courses` (`id`, `language_id` FK, `slug` unique, `title`, `description`, `course_type` [`COURSE`, `ASSESSMENT`, `INTERVIEW`, `PROJECT`, `AI_LAB`], `difficulty`, `duration_minutes`, `is_pro`, `is_popular`, `is_published`)
+- `learning_paths` (`id`, `slug` unique, `title`, `description`, `path_type` [`LEARNING_PATH`, `SKILL_TRACK`], `difficulty`, `estimated_hours`, `is_pro`)
+- `learning_path_courses` (`id`, `path_id` FK, `course_id` FK, `order_index`)
+- `course_lessons` (`id`, `course_id` FK, `module_title`, `slug`, `title`, `lesson_type` [`TEXT`, `VIDEO`, `EXERCISE`, `QUIZ`], `content_mdx`, `video_url`, `is_free_preview`, `order_index`)
+- `exercises` (`id`, `lesson_id` FK, `prompt_mdx`, `starter_code`, `solution_code`, `test_script`, `hints_json`)
+- `projects` (`id`, `course_id` FK, `slug` unique, `title`, `overview_mdx`, `skills_json`, `prerequisites_json`)
+- `project_steps` (`id`, `project_id` FK, `step_number`, `title`, `instructions_mdx`, `starter_code`, `validation_script`)
+- `quizzes` (`id`, `course_id` FK, `title`, `time_limit_seconds`, `passing_score`)
+- `quiz_questions` (`id`, `quiz_id` FK, `question_type` [`MCQ`, `MULTI_SELECT`, `OUTPUT_PREDICT`, `FIND_ERROR`, `FILL_BLANK`], `prompt_mdx`, `options_json`, `correct_answer_json`, `explanation_mdx`)
+- `quiz_attempts` (`id`, `user_id` FK, `quiz_id` FK, `answers_json`, `score`, `passed`, `completed_at`)
+
+## 4. Challenges, Progress, Gamification & Certificates
+- `challenges` (`id`, `language_id` FK, `slug` unique, `title`, `difficulty` [`VERY_EASY`, `EASY`, `MEDIUM`, `HARD`, `EXPERT`], `xp_reward`, `tags_json`, `description_mdx`, `starter_code`, `editorial_mdx`, `is_free`)
+- `challenge_test_cases` (`id`, `challenge_id` FK, `input`, `expected_output`, `is_hidden`, `order_index`)
+- `submissions` (`id`, `user_id` FK, `challenge_id` FK, `language_id` FK, `code`, `status` [`ACCEPTED`, `WRONG_ANSWER`, `TLE`, `MLE`, `RUNTIME_ERROR`], `passed_count`, `total_count`, `execution_ms`, `created_at`)
+- `user_enrollments` (`id`, `user_id` FK, `course_id` FK, `enrolled_at`, unique `[user_id, course_id]`)
+- `lesson_progress` (`id`, `user_id` FK, `lesson_id` FK, `status`, `completed_at`, unique `[user_id, lesson_id]`)
+- `challenge_progress` (`id`, `user_id` FK, `challenge_id` FK, `status` [`ATTEMPTED`, `SOLVED`], `best_submission_id`, unique `[user_id, challenge_id]`)
+- `bookmarks` (`id`, `user_id` FK, `entity_type`, `entity_id`, `created_at`)
+- `code_snippets` (`id`, `short_id` unique, `user_id` FK nullable, `language_id` FK, `title`, `code`, `visibility` [`PUBLIC`, `UNLISTED`, `PRIVATE`])
+- `playground_projects` (`id`, `user_id` FK, `language_id` FK, `title`, `visibility`, `updated_at`)
+- `playground_files` (`id`, `project_id` FK, `path`, `content`, unique `[project_id, path]`)
+- `daily_challenges` (`id`, `challenge_id` FK, `active_date` unique)
+- `user_streaks` (`id`, `user_id` FK unique, `current_streak`, `longest_streak`, `last_activity_date`)
+- `xp_transactions` (`id`, `user_id` FK, `amount`, `source_type`, `source_id`, `created_at`, unique `[user_id, source_type, source_id]`)
+- `achievements` & `user_achievements`
+- `leaderboard_snapshots` (`id`, `period` [`WEEKLY`, `MONTHLY`], `user_id` FK, `xp_total`, `rank`, `period_start`)
+- `certificates` (`id`, `user_id` FK, `tier` [`COMPLETION`, `PROFESSIONAL`], `course_id` nullable, `path_id` nullable, `verification_code` unique, `issued_at`)
+
+## 5. AI Usage, Institutional & Audit Logs
+- `ai_usage` (`id`, `user_id` FK, `context_type`, `tokens_used`, `created_at`)
+- `organizations` (`id`, `slug` unique, `name`, `plan_seats`, `pilot_ends_at`)
+- `organization_members` (`id`, `org_id` FK, `user_id` FK, `role` [`ORG_ADMIN`, `INSTRUCTOR`, `STUDENT`], unique `[org_id, user_id]`)
+- `organization_invitations` (`id`, `org_id` FK, `email`, `role`, `token_hash`, `expires_at`)
+- `classrooms` (`id`, `org_id` FK, `instructor_id` FK, `name`, `join_code` unique)
+- `classroom_enrollments` (`id`, `classroom_id` FK, `user_id` FK, unique `[classroom_id, user_id]`)
+- `assignments` (`id`, `classroom_id` FK, `title`, `instructions_mdx`, `starter_project_id` FK, `due_at`)
+- `assignment_submissions` (`id`, `assignment_id` FK, `user_id` FK, `playground_project_id` FK, `score`, `submitted_at`)
+- `lms_integrations` (`id`, `org_id` FK, `provider` [`CANVAS`, `BLACKBOARD`, `MOODLE`], `config_encrypted`, `is_active`)
+- `audit_logs` (`id`, `actor_id` FK, `action`, `target_type`, `target_id`, `metadata_json`, `created_at`)
