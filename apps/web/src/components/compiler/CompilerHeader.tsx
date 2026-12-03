@@ -1,6 +1,7 @@
 'use client';
 
-import { Code2, Moon, Settings, Sun, Columns2, Rows2 } from 'lucide-react';
+import Link from 'next/link';
+import { Code2, Database, Moon, Settings, Sun, Columns2, Rows2, Terminal } from 'lucide-react';
 import { LanguageId } from '@codeorbit/shared';
 import { LanguageSelector } from './LanguageSelector';
 import { useCompilerStore } from '@/features/compiler/store/useCompilerStore';
@@ -41,6 +42,24 @@ export function CompilerHeader({ activeLanguage }: CompilerHeaderProps) {
         <div className="h-5 w-px bg-slate-700 hidden sm:block" />
 
         <LanguageSelector activeLanguage={activeLanguage} onSelect={setLanguage} />
+
+        <nav aria-label="Workspace Switcher" className="hidden lg:flex items-center gap-1 rounded-lg bg-slate-800/80 p-1">
+          <Link
+            href={`/compiler/${activeLanguage}`}
+            aria-current="page"
+            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white shadow-xs"
+          >
+            <Terminal className="h-3.5 w-3.5" />
+            <span>Compiler</span>
+          </Link>
+          <Link
+            href="/sql"
+            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:bg-slate-700 hover:text-white"
+          >
+            <Database className="h-3.5 w-3.5" />
+            <span>SQL IDE</span>
+          </Link>
+        </nav>
       </div>
 
       <div className="flex items-center gap-2">

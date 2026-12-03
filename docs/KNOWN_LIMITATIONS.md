@@ -4,11 +4,12 @@
    - In accordance with legal/ethical REA rules, we did not create accounts, bypass paywalls, or inspect authenticated routes behind `app.programiz.pro/edge/course`, `app.programiz.pro/check-course-enroll/*`, or `PUT https://api.playground.programiz.pro/api/projects/python` (`401 Unauthorized` when unauthenticated).
    - Detailed behaviors of those internal screens (e.g., exact certificate PDF layout, internal admin CMS, instructor grading UI) are designed independently from public product descriptions, `/pricing`, `/for-educators`, and the 46 official Q&As on `/faq`.
 
-2. **Language Execution Rollout (Phase 2):**
-   - Phase 2 implements and verifies **10 core languages** (`Python`, `C`, `C++`, `Java`, `JavaScript`, `PHP`, `TypeScript`, `C#`, `Go`, `Rust`) via Judge0 CE (`https://ce.judge0.com`).
+2. **Language & SQL Execution Rollout (Phase 3):**
+   - Phase 3 implements **10 programming languages** via Judge0 CE and a dedicated **SQLite 3** Online IDE at `/sql`.
+   - The SQL IDE supports SQLite 3 dialect only; PostgreSQL and MySQL engines are not yet supported.
+   - SQLite sessions are stored in server memory (`:memory:`) with a 30-minute idle TTL; server restarts reset active SQL playground sessions.
    - Judge0 CE's TypeScript (`5.6.2`, ID `101`) compiles without `@types/node`, so Node built-ins like `fs` require a `declare function require(...)` declaration.
-   - Remaining languages (Kotlin, Swift, Ruby, R, Scala, Dart) and specialized **SQL** / **HTML-CSS-JS** workspaces are planned for subsequent phases and are not yet enabled in `LANGUAGE_REGISTRY`.
-   - Public `ce.judge0.com` is subject to upstream rate limits; for high-volume production traffic, configure a dedicated `JUDGE0_API_URL` / `JUDGE0_AUTH_TOKEN` or `JUDGE0_RAPIDAPI_KEY` in `.env.local`.
+   - Remaining languages (Kotlin, Swift, Ruby, R, Scala, Dart) and **HTML/CSS/JS** Playground are planned for subsequent phases.
 
 3. **Code Visualizer Language Coverage:**
    - Genuine execution-trace visualization requires language-specific instrumentation (`sys.settrace` for Python, AST/inspector for JS, GDB/MI for C). Languages without an instrumented tracer will be marked unsupported for visualization until their tracer adapter is implemented.

@@ -14,3 +14,9 @@
 - Verified Judge0 CE IDs and added **PHP (8.3.11, ID 98)**, **TypeScript (5.6.2, ID 101)**, **C# (Mono 6.6.0.161, ID 51)**, **Go (1.23.5, ID 107)**, and **Rust (1.85.0, ID 108)** to `@codeorbit/shared` and Zustand store.
 - Fixed TypeScript `stdin` sample (`declare function require`) after live test revealed Judge0 `tsc` lacks `@types/node`.
 - Verified with `tsc --noEmit`, `eslint`, `next build`, 12 Vitest tests, and 19 live Judge0 CE execution scenarios across all 10 languages.
+
+## 2026-12-03 — Phase 3: SQL Online IDE (`feature/sql-online-ide`)
+- Built 3-pane SQL Online IDE at `/sql` using Node.js 22 `node:sqlite` (`DatabaseSync(':memory:')`) with per-session cookie isolation.
+- Seeded 5-table educational database (`departments`, `employees`, `customers`, `products`, `orders`) and 10 ready-to-run `SQL_EXAMPLES`.
+- Added `/api/sql/schema`, `/api/sql/execute`, and `/api/sql/reset` with SQL safety rules, statement splitting, row capping, and rate limiting.
+- Verified with `tsc --noEmit`, `eslint`, `next build`, and 21/21 Vitest tests (including 7 real SQLite integration tests).

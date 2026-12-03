@@ -12,7 +12,7 @@
 | F-03 | 10-Language Compiler Console (Phase 1+2: Python, C, C++, Java, JS, PHP, TS, C#, Go, Rust) | Compilers | `FREE` | `/compiler/[language]` | `/api/languages` | Not required (Registry) | Passed (12 Vitest + 19 Live) | Verified |
 | F-04 | Standard Compiler Editor & Execution (Run, Stop, Reset, Copy, Download, Theme, Stdin/Stdout/Stderr) | Compilers | `FREE` | `/compiler/[language]` | `/api/execute` (Judge0 CE) | Not required | Passed (12 Vitest + 19 Live) | Verified |
 | F-05 | Python Interactive Shell (REPL) | Compilers | `FREE` | `/compiler/python` | WS/SSE Worker session | `execution_logs` | Not Tested | Research Complete |
-| F-06 | SQL 3-Pane IDE & Live Tables | Compilers | `FREE` | `/compiler/sql` | `/api/execute/sql` | Ephemeral SQLite/PG sandbox | Not Tested | Research Complete |
+| F-06 | SQL 3-Pane IDE & Sample DB (`/sql`, SQLite 3) | Compilers | `FREE` | `/sql` | `/api/sql/*` (`node:sqlite`) | Session `:memory:` SQLite | Passed (9 Vitest) | Verified |
 | F-07 | HTML/CSS/JS Multi-File Web IDE | Compilers | `FREE` | `/compiler/html` | Client sandbox iframe | `code_snippets` | Not Tested | Research Complete |
 | F-08 | Code Snippet Share & Shortlinks | Compilers | `SHARED` | `/s/[shortId]` | `/api/snippets` | `code_snippets` | Not Tested | Research Complete |
 | F-09 | 17-Track Programming Tutorials | Tutorials | `FREE` | `/tutorials/[language]/[slug]` | `/api/tutorials` | `tutorials`, `tutorial_lessons` | Not Tested | Research Complete |
