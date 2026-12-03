@@ -2,10 +2,11 @@
 
 Independent Programiz-inspired programming education platform built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **Monaco Editor**.
 
-## Current Milestone: Phase 5 — 10-Language Console + SQL IDE + Multi-File Web Playground
+## Current Milestone: Phase 6 — Compiler + SQL IDE + Multi-File Web Playground + Code Visualizer
 - **Programming Console (`/compiler/[language]`):** Python (`3.12.5`), C (`GCC 14.1.0`), C++ (`G++ 14.1.0`), Java (`OpenJDK 13.0.1`), JavaScript (`Node.js 22.08.0`), PHP (`8.3.11`), TypeScript (`5.6.2`), C# (`Mono 6.6.0.161`), Go (`1.23.5`), Rust (`1.85.0`).
 - **SQL Online IDE (`/sql`):** 3-pane SQLite 3 workspace with Database Explorer, 5-table sample DB, Monaco SQL autocomplete, multi-statement execution, and per-session isolation.
 - **Multi-File Web Playground (`/playground/web` & `/playground/web/project/[id]`):** Nested file explorer, multi-tab Monaco editor, 5 multi-file templates, ZIP import/export, SQLite project persistence, shareable read-only/private URLs, `sandbox="allow-scripts"` preview, and validated `postMessage` console.
+- **Code Visualizer (`/visualizer`):** Step-by-step Python (`sys.settrace`) and JavaScript (`acorn` AST) execution visualizer with Play/Pause, Step Over/Into/Out/Back, Variable Inspector, Call Stack, Timeline, and 10+10 beginner examples.
 - **Execution Engine:** Server-side proxy (`POST /api/execute`) backed by isolated Judge0 CE sandboxes (`https://ce.judge0.com` by default).
 - **Features:** Monaco Editor, Light/Dark theme, font size/tab/word-wrap/minimap settings, sample programs, custom `stdin`, `stdout`/`stderr`/compiler diagnostics, execution time & memory, Stop/Reset/Copy/Download, horizontal/vertical split, and fullscreen mode.
 

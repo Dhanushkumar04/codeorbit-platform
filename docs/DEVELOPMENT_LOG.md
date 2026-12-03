@@ -31,3 +31,8 @@
 - Upgraded `/playground/web` with nested `FileExplorer`, multi-tab `MultiFileEditorPane`, `buildMultiFilePreviewDocument` (resolving local CSS, JS, and `.json`/`.txt` virtual `fetch`), 5 multi-file starter templates, and `JSZip` import/export.
 - Added SQLite-backed project persistence (`/api/projects`, `/api/projects/[id]`) with owner-token SHA-256 access control, `PUBLIC_READONLY`/`PRIVATE` visibility, and shareable `/playground/web/project/[projectId]` route.
 - Verified with `tsc --noEmit`, `eslint`, `next build`, and 29/29 Vitest tests (including real SQLite project API & ZIP security tests).
+
+## 2026-12-03 — Phase 6: Interactive Code Visualizer (`feature/code-visualizer`)
+- Built `/visualizer` with Monaco active-line highlighting, Play/Pause, Back, Step Over, Step Into, Step Out, Reset, Speed (`0.5x`–`4x`), Timeline slider, Variable Inspector, Call Stack, Step Explanation, and Program Output.
+- Implemented genuine Python (`sys.settrace`) and JavaScript (`acorn` AST instrumentation) tracers via Judge0 CE (`/api/visualize`), plus 10 beginner examples for each language.
+- Verified with `tsc --noEmit`, `eslint`, `next build`, 38/38 Vitest tests, and live browser E2E testing on `http://localhost:3000/visualizer` for both Python (20 steps) and JavaScript (15 steps).

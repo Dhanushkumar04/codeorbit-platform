@@ -19,7 +19,7 @@
 | F-10 | Runnable Lesson Examples & TOC | Tutorials | `FREE` | `/tutorials/[language]/[slug]` | `/api/execute` | `tutorial_examples` | Not Tested | Research Complete |
 | F-11 | Searchable Reference Materials | References | `FREE` | `/tutorials/[language]/references` | `/api/references` | `reference_entries` | Not Tested | Research Complete |
 | F-12 | Categorized Example Libraries | Examples | `FREE` | `/tutorials/[language]/examples` | `/api/examples` | `code_examples` | Not Tested | Research Complete |
-| F-13 | Public Code Visualizer (Python, C, JS, Java, SQL, DSA) | Visualizer | `SHARED` | `/visualizer/[language]` | `/api/visualize` + Tracer | `visualizer_presets` | Not Tested | Research Complete |
+| F-13 | Interactive Code Visualizer (Python & JavaScript) | Visualizer | `SHARED` | `/visualizer` | `/api/visualize` (Judge0 CE) | Not required | Passed (9 Vitest + Live Browser) | Verified |
 | F-14 | User Authentication (Email/Password, Session, Reset) | Auth | `SHARED` | `/login`, `/signup`, `/reset-password` | `/api/auth/*` | `users`, `sessions`, `profiles` | Not Tested | Research Complete |
 | F-15 | User Dashboard & Real Progress | Dashboard | `SHARED` | `/dashboard` | `/api/dashboard` | `lesson_progress`, `bookmarks` | Not Tested | Research Complete |
 | F-16 | Free Trial & Entitlement Engine | Billing/Auth | `FREE_TRIAL` | `/pricing`, `/settings` | `EntitlementService` | `subscriptions` | Not Tested | Research Complete |

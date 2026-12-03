@@ -13,6 +13,7 @@
   "dependencies": {
     "@codeorbit/shared": "*",
     "@monaco-editor/react": "^4.6.0",
+    "acorn": "^8.19.0",
     "jszip": "^3.10.2",
     "lucide-react": "^0.469.0",
     "next": "^15.1.6",

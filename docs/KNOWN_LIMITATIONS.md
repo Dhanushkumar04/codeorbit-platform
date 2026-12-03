@@ -13,8 +13,10 @@
    - Client-side Web Playground (`/playground/web`) runs inside `<iframe sandbox="allow-scripts">`; browser sandboxing cannot prevent CPU-bound infinite loops inside the preview tab from slowing down the user's tab, and ES module `import` across local `.ts`/`.js` files or npm package bundling is not supported without a bundler.
    - Anonymous project ownership in Phase 5 is bound to the browser's `codeorbit_owner_token` HTTP-only cookie until user authentication is introduced.
 
-3. **Code Visualizer Language Coverage:**
-   - Genuine execution-trace visualization requires language-specific instrumentation (`sys.settrace` for Python, AST/inspector for JS, GDB/MI for C). Languages without an instrumented tracer will be marked unsupported for visualization until their tracer adapter is implemented.
+3. **Code Visualizer Language Coverage (Phase 6):**
+   - Step-by-step execution tracing is implemented and verified for **Python** (`sys.settrace`) and **JavaScript** (`acorn` AST instrumentation). C, C++, Java, PHP, TypeScript, C#, Go, and Rust are not yet supported in `/visualizer`.
+   - JavaScript visualizer does not trace `async`/`await`, generators, `class` methods, or arrow-function call-stack frames; Python visualizer does not trace multi-threaded code or interactive `input()` prompts mid-trace.
+   - Trace output is capped at `250` events per run (`truncated: true` if exceeded).
 
 4. **Payment Processing & Live LMS Sync:**
    - Subscription entitlements and LMS adapter interfaces (`Canvas`, `Blackboard`, `Moodle`) will be built cleanly on the backend, but live payment gateway webhooks (Stripe/Razorpay) and live institutional LMS credentials will remain disabled until explicitly configured by the product owner.

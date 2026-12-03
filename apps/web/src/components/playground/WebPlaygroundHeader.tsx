@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import {
+  Activity,
   Check,
   Code2,
   Database,
@@ -135,6 +136,13 @@ export function WebPlaygroundHeader() {
           >
             <Globe className="h-3.5 w-3.5" />
             <span>Web</span>
+          </Link>
+          <Link
+            href="/visualizer"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-300 hover:bg-slate-700 hover:text-white"
+          >
+            <Activity className="h-3.5 w-3.5" />
+            <span>Visualizer</span>
           </Link>
         </nav>
 
