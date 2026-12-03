@@ -9,7 +9,8 @@
    - The SQL IDE supports SQLite 3 dialect only; PostgreSQL and MySQL engines are not yet supported.
    - SQLite sessions are stored in server memory (`:memory:`) with a 30-minute idle TTL; server restarts reset active SQL playground sessions.
    - Judge0 CE's TypeScript (`5.6.2`, ID `101`) compiles without `@types/node`, so Node built-ins like `fs` require a `declare function require(...)` declaration.
-   - Remaining languages (Kotlin, Swift, Ruby, R, Scala, Dart) and **HTML/CSS/JS** Playground are planned for subsequent phases.
+   - Remaining languages (Kotlin, Swift, Ruby, R, Scala, Dart) and cloud multi-file Playground / Code Visualizer are planned for subsequent phases.
+   - Client-side Web Playground (`/playground/web`) runs inside `<iframe sandbox="allow-scripts">`; browser sandboxing cannot prevent CPU-bound infinite loops inside the preview tab from slowing down the user's tab.
 
 3. **Code Visualizer Language Coverage:**
    - Genuine execution-trace visualization requires language-specific instrumentation (`sys.settrace` for Python, AST/inspector for JS, GDB/MI for C). Languages without an instrumented tracer will be marked unsupported for visualization until their tracer adapter is implemented.

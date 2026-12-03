@@ -13,7 +13,7 @@
 | F-04 | Standard Compiler Editor & Execution (Run, Stop, Reset, Copy, Download, Theme, Stdin/Stdout/Stderr) | Compilers | `FREE` | `/compiler/[language]` | `/api/execute` (Judge0 CE) | Not required | Passed (12 Vitest + 19 Live) | Verified |
 | F-05 | Python Interactive Shell (REPL) | Compilers | `FREE` | `/compiler/python` | WS/SSE Worker session | `execution_logs` | Not Tested | Research Complete |
 | F-06 | SQL 3-Pane IDE & Sample DB (`/sql`, SQLite 3) | Compilers | `FREE` | `/sql` | `/api/sql/*` (`node:sqlite`) | Session `:memory:` SQLite | Passed (9 Vitest) | Verified |
-| F-07 | HTML/CSS/JS Multi-File Web IDE | Compilers | `FREE` | `/compiler/html` | Client sandbox iframe | `code_snippets` | Not Tested | Research Complete |
+| F-07 | HTML/CSS/JS Live Web Playground (`/playground/web`) | Compilers | `FREE` | `/playground/web` | Client sandboxed iframe (`allow-scripts`) | `localStorage` prefs | Passed (6 Vitest + Live Browser) | Verified |
 | F-08 | Code Snippet Share & Shortlinks | Compilers | `SHARED` | `/s/[shortId]` | `/api/snippets` | `code_snippets` | Not Tested | Research Complete |
 | F-09 | 17-Track Programming Tutorials | Tutorials | `FREE` | `/tutorials/[language]/[slug]` | `/api/tutorials` | `tutorials`, `tutorial_lessons` | Not Tested | Research Complete |
 | F-10 | Runnable Lesson Examples & TOC | Tutorials | `FREE` | `/tutorials/[language]/[slug]` | `/api/execute` | `tutorial_examples` | Not Tested | Research Complete |

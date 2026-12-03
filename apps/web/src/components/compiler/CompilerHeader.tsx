@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Code2, Database, Moon, Settings, Sun, Columns2, Rows2, Terminal } from 'lucide-react';
+import { Code2, Database, Globe, Moon, Settings, Sun, Columns2, Rows2, Terminal } from 'lucide-react';
 import { LanguageId } from '@codeorbit/shared';
 import { LanguageSelector } from './LanguageSelector';
 import { useCompilerStore } from '@/features/compiler/store/useCompilerStore';
@@ -58,6 +58,13 @@ export function CompilerHeader({ activeLanguage }: CompilerHeaderProps) {
           >
             <Database className="h-3.5 w-3.5" />
             <span>SQL IDE</span>
+          </Link>
+          <Link
+            href="/playground/web"
+            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:bg-slate-700 hover:text-white"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            <span>Web</span>
           </Link>
         </nav>
       </div>

@@ -20,3 +20,9 @@
 - Seeded 5-table educational database (`departments`, `employees`, `customers`, `products`, `orders`) and 10 ready-to-run `SQL_EXAMPLES`.
 - Added `/api/sql/schema`, `/api/sql/execute`, and `/api/sql/reset` with SQL safety rules, statement splitting, row capping, and rate limiting.
 - Verified with `tsc --noEmit`, `eslint`, `next build`, and 21/21 Vitest tests (including 7 real SQLite integration tests).
+
+## 2026-12-03 — Phase 4: HTML/CSS/JavaScript Live Playground (`feature/html-css-js-playground`)
+- Built `/playground/web` with 3-tab Monaco Editor (`HTML`, `CSS`, `JavaScript`), 8 working starter templates, Desktop/Tablet/Mobile responsive preview, fullscreen mode, `index.html` download, and `localStorage` persistence.
+- Implemented `sandbox="allow-scripts"` iframe isolation with `</script>`/`</style>` escaping and Zod-validated `postMessage` console/error capture.
+- Added 3-way workspace navigation (`Compiler` ↔ `SQL IDE` ↔ `Web Playground`).
+- Verified with `tsc --noEmit`, `eslint`, `next build`, 27/27 Vitest tests, and live browser E2E testing on `http://localhost:3000/playground/web`.
