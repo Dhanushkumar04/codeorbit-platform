@@ -59,6 +59,11 @@ const INITIAL_CODE: Record<LanguageId, string> = {
   cpp: LANGUAGE_REGISTRY.cpp.starterCode,
   java: LANGUAGE_REGISTRY.java.starterCode,
   javascript: LANGUAGE_REGISTRY.javascript.starterCode,
+  php: LANGUAGE_REGISTRY.php.starterCode,
+  typescript: LANGUAGE_REGISTRY.typescript.starterCode,
+  csharp: LANGUAGE_REGISTRY.csharp.starterCode,
+  go: LANGUAGE_REGISTRY.go.starterCode,
+  rust: LANGUAGE_REGISTRY.rust.starterCode,
 };
 
 export const useCompilerStore = create<CompilerState>()(

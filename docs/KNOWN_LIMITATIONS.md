@@ -4,9 +4,10 @@
    - In accordance with legal/ethical REA rules, we did not create accounts, bypass paywalls, or inspect authenticated routes behind `app.programiz.pro/edge/course`, `app.programiz.pro/check-course-enroll/*`, or `PUT https://api.playground.programiz.pro/api/projects/python` (`401 Unauthorized` when unauthenticated).
    - Detailed behaviors of those internal screens (e.g., exact certificate PDF layout, internal admin CMS, instructor grading UI) are designed independently from public product descriptions, `/pricing`, `/for-educators`, and the 46 official Q&As on `/faq`.
 
-2. **Language Execution Rollout (Phase 1):**
-   - Phase 1 implements and verifies **5 core languages** (`Python`, `C`, `C++`, `Java`, `JavaScript`) via Judge0 CE (`https://ce.judge0.com`).
-   - Remaining languages (TypeScript, C#, PHP, Go, Rust, etc.) and specialized **SQL** / **HTML-CSS-JS** playgrounds are planned for subsequent phases and are not yet enabled in `LANGUAGE_REGISTRY`.
+2. **Language Execution Rollout (Phase 2):**
+   - Phase 2 implements and verifies **10 core languages** (`Python`, `C`, `C++`, `Java`, `JavaScript`, `PHP`, `TypeScript`, `C#`, `Go`, `Rust`) via Judge0 CE (`https://ce.judge0.com`).
+   - Judge0 CE's TypeScript (`5.6.2`, ID `101`) compiles without `@types/node`, so Node built-ins like `fs` require a `declare function require(...)` declaration.
+   - Remaining languages (Kotlin, Swift, Ruby, R, Scala, Dart) and specialized **SQL** / **HTML-CSS-JS** workspaces are planned for subsequent phases and are not yet enabled in `LANGUAGE_REGISTRY`.
    - Public `ce.judge0.com` is subject to upstream rate limits; for high-volume production traffic, configure a dedicated `JUDGE0_API_URL` / `JUDGE0_AUTH_TOKEN` or `JUDGE0_RAPIDAPI_KEY` in `.env.local`.
 
 3. **Code Visualizer Language Coverage:**

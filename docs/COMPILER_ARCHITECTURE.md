@@ -8,7 +8,7 @@ CodeOrbit's Programming Console uses a **Next.js App Router** frontend paired wi
    - `CodeEditor` wraps `@monaco-editor/react` with syntax highlighting, Ctrl+Enter run shortcut, theme (`vs-dark` / `light`), font size, tab size, word wrap, and minimap controls.
    - `useCompilerStore` (Zustand + `localStorage` persistence for editor preferences) manages per-language code buffers, stdin, execution state, and `AbortController` cancellation (`Stop`).
 2. **Shared Registry & Contracts (`packages/shared/src/*`):**
-   - `LANGUAGE_REGISTRY` defines `python`, `c`, `cpp`, `java`, and `javascript` with runtime versions, Judge0 language IDs, starter templates, sample programs, and resource limits.
+   - `LANGUAGE_REGISTRY` defines 10 verified languages (`python`, `c`, `cpp`, `java`, `javascript`, `php`, `typescript`, `csharp`, `go`, `rust`) with runtime versions, Judge0 language IDs, starter templates, sample programs, and resource limits.
    - `ExecuteRequestSchema` and `ExecuteResponseSchema` (Zod) enforce strict boundary validation.
 3. **Server-Side Execution Route (`apps/web/src/app/api/execute/route.ts`):**
    - Enforces per-IP sliding-window rate limiting (`25 req/min`).

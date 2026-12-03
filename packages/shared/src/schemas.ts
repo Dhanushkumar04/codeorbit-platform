@@ -1,6 +1,17 @@
 import { z } from 'zod';
 
-export const LanguageIdSchema = z.enum(['python', 'c', 'cpp', 'java', 'javascript']);
+export const LanguageIdSchema = z.enum([
+  'python',
+  'c',
+  'cpp',
+  'java',
+  'javascript',
+  'php',
+  'typescript',
+  'csharp',
+  'go',
+  'rust',
+]);
 
 export const ExecutionStatusSchema = z.enum([
   'QUEUED',

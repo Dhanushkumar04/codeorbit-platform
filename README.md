@@ -2,8 +2,8 @@
 
 Independent Programiz-inspired programming education platform built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **Monaco Editor**.
 
-## Current Milestone: Phase 1 — Online Programming Console
-- **Supported Languages:** Python (`3.12.5`), C (`GCC 14.1.0`), C++ (`G++ 14.1.0`), Java (`OpenJDK 13.0.1`), JavaScript (`Node.js 22.08.0`).
+## Current Milestone: Phase 2 — Online Programming Console (10 Languages)
+- **Supported Languages:** Python (`3.12.5`), C (`GCC 14.1.0`), C++ (`G++ 14.1.0`), Java (`OpenJDK 13.0.1`), JavaScript (`Node.js 22.08.0`), PHP (`8.3.11`), TypeScript (`5.6.2`), C# (`Mono 6.6.0.161`), Go (`1.23.5`), Rust (`1.85.0`).
 - **Execution Engine:** Server-side proxy (`POST /api/execute`) backed by isolated Judge0 CE sandboxes (`https://ce.judge0.com` by default).
 - **Features:** Monaco Editor, Light/Dark theme, font size/tab/word-wrap/minimap settings, sample programs, custom `stdin`, `stdout`/`stderr`/compiler diagnostics, execution time & memory, Stop/Reset/Copy/Download, horizontal/vertical split, and fullscreen mode.
 

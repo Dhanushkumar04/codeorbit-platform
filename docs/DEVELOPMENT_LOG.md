@@ -9,3 +9,8 @@
 - Created `packages/shared` (5-language registry, sample programs, Zod schemas).
 - Created `apps/web` with modular compiler UI components, Zustand store, `/compiler/[language]` routes, and server-side `/api/execute` + `/api/languages` routes with rate limiting and output truncation.
 - Verified with `tsc --noEmit`, `eslint`, `next build`, 9 Vitest unit/API/UI tests, and 8 live Judge0 CE execution scenarios across Python, C, C++, Java, and JavaScript.
+
+## 2026-12-03 — Phase 2: Additional Programming Languages (`feature/compiler-language-expansion`)
+- Verified Judge0 CE IDs and added **PHP (8.3.11, ID 98)**, **TypeScript (5.6.2, ID 101)**, **C# (Mono 6.6.0.161, ID 51)**, **Go (1.23.5, ID 107)**, and **Rust (1.85.0, ID 108)** to `@codeorbit/shared` and Zustand store.
+- Fixed TypeScript `stdin` sample (`declare function require`) after live test revealed Judge0 `tsc` lacks `@types/node`.
+- Verified with `tsc --noEmit`, `eslint`, `next build`, 12 Vitest tests, and 19 live Judge0 CE execution scenarios across all 10 languages.

@@ -9,8 +9,8 @@
 |---|---|---|---|---|---|---|---|---|
 | F-01 | Public Homepage & Mega-Menus | Core Web | `FREE` | `/` | `/api/catalog/summary` | `programming_languages`, `tutorials` | Not Tested | Research Complete |
 | F-02 | Global Search & Pagination | Discovery | `SHARED` | `/search` | `/api/search` | GIN FTS indexes | Not Tested | Research Complete |
-| F-03 | 5-Language Compiler Console (Phase 1 Scope: Python, C, C++, Java, JS) | Compilers | `FREE` | `/compiler/[language]` | `/api/languages` | Not required (Registry) | Passed (Vitest + Live) | Verified |
-| F-04 | Standard Compiler Editor & Execution (Run, Stop, Reset, Copy, Download, Theme, Stdin/Stdout/Stderr) | Compilers | `FREE` | `/compiler/[language]` | `/api/execute` (Judge0 CE) | Not required | Passed (9 Vitest + 8 Live) | Verified |
+| F-03 | 10-Language Compiler Console (Phase 1+2: Python, C, C++, Java, JS, PHP, TS, C#, Go, Rust) | Compilers | `FREE` | `/compiler/[language]` | `/api/languages` | Not required (Registry) | Passed (12 Vitest + 19 Live) | Verified |
+| F-04 | Standard Compiler Editor & Execution (Run, Stop, Reset, Copy, Download, Theme, Stdin/Stdout/Stderr) | Compilers | `FREE` | `/compiler/[language]` | `/api/execute` (Judge0 CE) | Not required | Passed (12 Vitest + 19 Live) | Verified |
 | F-05 | Python Interactive Shell (REPL) | Compilers | `FREE` | `/compiler/python` | WS/SSE Worker session | `execution_logs` | Not Tested | Research Complete |
 | F-06 | SQL 3-Pane IDE & Live Tables | Compilers | `FREE` | `/compiler/sql` | `/api/execute/sql` | Ephemeral SQLite/PG sandbox | Not Tested | Research Complete |
 | F-07 | HTML/CSS/JS Multi-File Web IDE | Compilers | `FREE` | `/compiler/html` | Client sandbox iframe | `code_snippets` | Not Tested | Research Complete |

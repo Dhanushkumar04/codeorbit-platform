@@ -19,10 +19,41 @@ describe('POST /api/execute', () => {
   it('returns 400 for unsupported language', async () => {
     const req = new NextRequest('http://localhost/api/execute', {
       method: 'POST',
-      body: JSON.stringify({ language: 'rust', sourceCode: 'fn main() {}' }),
+      body: JSON.stringify({ language: 'scala', sourceCode: 'object Main {}' }),
     });
     const res = await POST(req);
     expect(res.status).toBe(400);
+  });
+
+  it('accepts Phase 2 language (rust) and maps Judge0 response', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        token: 'tok-rust',
+        stdout: Buffer.from('Hello, World!\n').toString('base64'),
+        stderr: null,
+        compile_output: null,
+        time: '0.015',
+        memory: 4096,
+        exit_code: 0,
+        status: { id: 3, description: 'Accepted' },
+      }),
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const req = new NextRequest('http://localhost/api/execute', {
+      method: 'POST',
+      body: JSON.stringify({
+        language: 'rust',
+        sourceCode: 'fn main() { println!("Hello, World!"); }',
+      }),
+    });
+    const res = await POST(req);
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.language).toBe('rust');
+    expect(json.status).toBe('COMPLETED');
+    expect(json.stdout).toBe('Hello, World!\n');
   });
 
   it('forwards valid request to Judge0 and decodes base64 output', async () => {

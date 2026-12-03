@@ -53,4 +53,12 @@ describe('CompilerWorkspace UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /done/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it('loads Phase 2 language starter code when initialized with rust', () => {
+    render(<CompilerWorkspace initialLanguage="rust" />);
+    expect(screen.getByLabelText('Programming Language')).toHaveValue('rust');
+    expect(screen.getByTestId('monaco-mock')).toHaveValue(
+      'fn main() {\n    println!("Hello, World!");\n}\n'
+    );
+  });
 });

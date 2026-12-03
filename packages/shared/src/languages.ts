@@ -1,6 +1,16 @@
 export type ExecutionMode = 'interpret' | 'compile';
 
-export type LanguageId = 'python' | 'c' | 'cpp' | 'java' | 'javascript';
+export type LanguageId =
+  | 'python'
+  | 'c'
+  | 'cpp'
+  | 'java'
+  | 'javascript'
+  | 'php'
+  | 'typescript'
+  | 'csharp'
+  | 'go'
+  | 'rust';
 
 export interface SampleProgram {
   id: string;
@@ -201,6 +211,158 @@ export const LANGUAGE_REGISTRY: Record<LanguageId, LanguageConfig> = {
         title: 'Functions & Array Methods',
         description: 'Map, filter, and reduce over an array',
         code: `const nums = [1, 2, 3, 4, 5, 6];\nconst evenSquares = nums.filter(n => n % 2 === 0).map(n => n * n);\nconsole.log("Even squares:", evenSquares);\n`,
+      },
+    ],
+  },
+  php: {
+    id: 'php',
+    displayName: 'PHP',
+    fileName: 'main.php',
+    fileExtension: '.php',
+    editorLanguage: 'php',
+    runtimeVersion: 'PHP 8.3.11',
+    judge0LanguageId: 98,
+    executionMode: 'interpret',
+    enabled: true,
+    limits: DEFAULT_LIMITS,
+    starterCode: `<?php\necho "Hello, World!\\n";\n`,
+    samples: [
+      {
+        id: 'php-hello',
+        title: 'Hello World',
+        description: 'Basic echo output in PHP',
+        code: `<?php\necho "Hello, World!\\n";\n`,
+      },
+      {
+        id: 'php-input',
+        title: 'User Input (stdin)',
+        description: 'Read a line from STDIN and greet the user',
+        code: `<?php\n$name = trim(fgets(STDIN));\necho "Hello, " . ($name ?: "World") . "!\\n";\n`,
+        stdin: 'Batman\n',
+      },
+      {
+        id: 'php-array-fn',
+        title: 'Arrays & Functions',
+        description: 'Filter even numbers and compute sum',
+        code: `<?php\n$nums = [1, 2, 3, 4, 5, 6];\n$evens = array_filter($nums, fn($n) => $n % 2 === 0);\necho "Sum of evens: " . array_sum($evens) . "\\n";\n`,
+      },
+    ],
+  },
+  typescript: {
+    id: 'typescript',
+    displayName: 'TypeScript',
+    fileName: 'main.ts',
+    fileExtension: '.ts',
+    editorLanguage: 'typescript',
+    runtimeVersion: 'TypeScript 5.6.2',
+    judge0LanguageId: 101,
+    executionMode: 'compile',
+    enabled: true,
+    limits: DEFAULT_LIMITS,
+    starterCode: `const greeting: string = "Hello, World!";\nconsole.log(greeting);\n`,
+    samples: [
+      {
+        id: 'ts-hello',
+        title: 'Hello World',
+        description: 'Typed greeting in TypeScript',
+        code: `const greeting: string = "Hello, World!";\nconsole.log(greeting);\n`,
+      },
+      {
+        id: 'ts-input',
+        title: 'User Input (stdin)',
+        description: 'Read standard input in TypeScript',
+        code: `declare function require(name: string): { readFileSync(fd: number, enc: string): string };\nconst fs = require("fs");\n\nconst name: string = fs.readFileSync(0, "utf8").trim();\nconsole.log(\`Hello, \${name || "World"}!\`);\n`,
+        stdin: 'CodeOrbit\n',
+      },
+      {
+        id: 'ts-interfaces',
+        title: 'Interfaces & Generics',
+        description: 'Typed data modeling with interfaces',
+        code: `interface User {\n  id: number;\n  name: string;\n}\n\nfunction formatUser(user: User): string {\n  return \`#\${user.id}: \${user.name}\`;\n}\n\nconsole.log(formatUser({ id: 1, name: "Ada Lovelace" }));\n`,
+      },
+    ],
+  },
+  csharp: {
+    id: 'csharp',
+    displayName: 'C#',
+    fileName: 'Main.cs',
+    fileExtension: '.cs',
+    editorLanguage: 'csharp',
+    runtimeVersion: 'Mono 6.6.0.161',
+    judge0LanguageId: 51,
+    executionMode: 'compile',
+    enabled: true,
+    limits: DEFAULT_LIMITS,
+    starterCode: `using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello, World!");\n    }\n}\n`,
+    samples: [
+      {
+        id: 'cs-hello',
+        title: 'Hello World',
+        description: 'Standard C# Console output',
+        code: `using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello, World!");\n    }\n}\n`,
+      },
+      {
+        id: 'cs-input',
+        title: 'User Input (stdin)',
+        description: 'Read a line from Console.ReadLine',
+        code: `using System;\n\nclass Program {\n    static void Main() {\n        string name = Console.ReadLine() ?? "World";\n        Console.WriteLine($"Hello, {name}!");\n    }\n}\n`,
+        stdin: 'Batman\n',
+      },
+    ],
+  },
+  go: {
+    id: 'go',
+    displayName: 'Go',
+    fileName: 'main.go',
+    fileExtension: '.go',
+    editorLanguage: 'go',
+    runtimeVersion: 'Go 1.23.5',
+    judge0LanguageId: 107,
+    executionMode: 'compile',
+    enabled: true,
+    limits: DEFAULT_LIMITS,
+    starterCode: `package main\n\nimport "fmt"\n\nfunc main() {\n\tfmt.Println("Hello, World!")\n}\n`,
+    samples: [
+      {
+        id: 'go-hello',
+        title: 'Hello World',
+        description: 'Standard Go fmt.Println program',
+        code: `package main\n\nimport "fmt"\n\nfunc main() {\n\tfmt.Println("Hello, World!")\n}\n`,
+      },
+      {
+        id: 'go-input',
+        title: 'User Input (stdin)',
+        description: 'Read a line with bufio.Scanner',
+        code: `package main\n\nimport (\n\t"bufio"\n\t"fmt"\n\t"os"\n)\n\nfunc main() {\n\tscanner := bufio.NewScanner(os.Stdin)\n\tname := "World"\n\tif scanner.Scan() {\n\t\tname = scanner.Text()\n\t}\n\tfmt.Printf("Hello, %s!\\n", name)\n}\n`,
+        stdin: 'Gopher\n',
+      },
+    ],
+  },
+  rust: {
+    id: 'rust',
+    displayName: 'Rust',
+    fileName: 'main.rs',
+    fileExtension: '.rs',
+    editorLanguage: 'rust',
+    runtimeVersion: 'Rust 1.85.0',
+    judge0LanguageId: 108,
+    executionMode: 'compile',
+    enabled: true,
+    limits: DEFAULT_LIMITS,
+    starterCode: `fn main() {\n    println!("Hello, World!");\n}\n`,
+    samples: [
+      {
+        id: 'rust-hello',
+        title: 'Hello World',
+        description: 'Standard Rust println! macro',
+        code: `fn main() {\n    println!("Hello, World!");\n}\n`,
+      },
+      {
+        id: 'rust-input',
+        title: 'User Input (stdin)',
+        description: 'Read a line from std::io::stdin',
+        code: `use std::io::{self, Read};\n\nfn main() {\n    let mut input = String::new();\n    io::stdin().read_to_string(&mut input).unwrap();\n    let name = input.trim();\n    println!("Hello, {}!", if name.is_empty() { "World" } else { name });\n}\n`,
+        stdin: 'Ferris\n',
       },
     ],
   },

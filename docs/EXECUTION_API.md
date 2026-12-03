@@ -38,4 +38,4 @@ Executes single-file source code in an isolated Judge0 CE sandbox.
 `QUEUED` | `RUNNING` | `COMPLETED` | `COMPILATION_ERROR` | `RUNTIME_ERROR` | `TIMEOUT` | `RESOURCE_LIMIT_EXCEEDED` | `CANCELLED` | `INTERNAL_ERROR`
 
 ## `GET /api/languages`
-Returns the list of enabled languages from `SUPPORTED_LANGUAGES`.
+Returns the list of 10 enabled languages from `SUPPORTED_LANGUAGES` (`python`, `c`, `cpp`, `java`, `javascript`, `php`, `typescript`, `csharp`, `go`, `rust`).
