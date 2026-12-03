@@ -7,7 +7,7 @@
 
 | ID | Feature | Product | Free/Paid | Page | Backend | Database | Test Status | Completion |
 |---|---|---|---|---|---|---|---|---|
-| F-01 | Public Homepage & Mega-Menus | Core Web | `FREE` | `/` | `/api/catalog/summary` | `programming_languages`, `tutorials` | Not Tested | Research Complete |
+| F-01 | Public Homepage & Responsive Navigation (`/`) | Core Web | `FREE` | `/` | Static / SSR | Not required | Passed (3 Vitest + Live Browser) | Verified |
 | F-02 | Global Search & Pagination | Discovery | `SHARED` | `/search` | `/api/search` | GIN FTS indexes | Not Tested | Research Complete |
 | F-03 | 10-Language Compiler Console (Phase 1+2: Python, C, C++, Java, JS, PHP, TS, C#, Go, Rust) | Compilers | `FREE` | `/compiler/[language]` | `/api/languages` | Not required (Registry) | Passed (12 Vitest + 19 Live) | Verified |
 | F-04 | Standard Compiler Editor & Execution (Run, Stop, Reset, Copy, Download, Theme, Stdin/Stdout/Stderr) | Compilers | `FREE` | `/compiler/[language]` | `/api/execute` (Judge0 CE) | Not required | Passed (12 Vitest + 19 Live) | Verified |

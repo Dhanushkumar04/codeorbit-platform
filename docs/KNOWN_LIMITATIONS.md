@@ -18,8 +18,9 @@
    - JavaScript visualizer does not trace `async`/`await`, generators, `class` methods, or arrow-function call-stack frames; Python visualizer does not trace multi-threaded code or interactive `input()` prompts mid-trace.
    - Trace output is capped at `250` events per run (`truncated: true` if exceeded).
 
-4. **Payment Processing & Live LMS Sync:**
-   - Subscription entitlements and LMS adapter interfaces (`Canvas`, `Blackboard`, `Moodle`) will be built cleanly on the backend, but live payment gateway webhooks (Stripe/Razorpay) and live institutional LMS credentials will remain disabled until explicitly configured by the product owner.
+4. **Homepage & Navigation Scope (Phase 7):**
+   - `Learning` navigation item is marked `"Soon"` because tutorials, references, authentication, PRO courses, and AI tutor are deferred to subsequent phases.
+   - Canonical URL is omitted from `metadata` until a production domain is configured.
 
 5. **AI Tutor (sensAI) & AI Lab:**
    - Requires a configured server-side LLM API key (e.g., Gemini / OpenAI / Anthropic). Without an API key in environment config, AI endpoints will return a clear "AI provider not configured" status rather than fabricating responses.

@@ -11,7 +11,7 @@ export function SqlHeader() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-slate-100">
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 hover:opacity-90">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
             <Code2 className="h-5 w-5" />
           </div>
@@ -23,7 +23,7 @@ export function SqlHeader() {
               SQL IDE ({dialect})
             </span>
           </div>
-        </div>
+        </Link>
 
         <nav aria-label="Workspace Switcher" className="flex items-center gap-1 rounded-lg bg-slate-800/80 p-1">
           <Link

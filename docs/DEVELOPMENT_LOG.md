@@ -36,3 +36,8 @@
 - Built `/visualizer` with Monaco active-line highlighting, Play/Pause, Back, Step Over, Step Into, Step Out, Reset, Speed (`0.5x`–`4x`), Timeline slider, Variable Inspector, Call Stack, Step Explanation, and Program Output.
 - Implemented genuine Python (`sys.settrace`) and JavaScript (`acorn` AST instrumentation) tracers via Judge0 CE (`/api/visualize`), plus 10 beginner examples for each language.
 - Verified with `tsc --noEmit`, `eslint`, `next build`, 38/38 Vitest tests, and live browser E2E testing on `http://localhost:3000/visualizer` for both Python (20 steps) and JavaScript (15 steps).
+
+## 2026-12-03 — Phase 7: Public Homepage & Core Navigation (`feature/public-homepage`)
+- Built responsive public homepage at `/` (`PublicHeader`, `HeroSection`, `ToolsShowcase`, `LanguagesSection`, `BenefitsAndSteps`, `GettingStartedExample`, `PublicFooter`) with SEO/OpenGraph/Twitter metadata and `prefers-reduced-motion` support.
+- Added Home links on all 4 tool headers and `@custom-variant dark` in `globals.css` for Tailwind v4 theme toggling.
+- Verified with `tsc --noEmit`, `eslint`, `next build`, 41/41 Vitest tests, and live browser E2E testing at `1440x900` and `375x812`.

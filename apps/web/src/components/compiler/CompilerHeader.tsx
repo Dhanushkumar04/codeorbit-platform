@@ -25,7 +25,7 @@ export function CompilerHeader({ activeLanguage }: CompilerHeaderProps) {
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-slate-100">
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 hover:opacity-90">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
             <Code2 className="h-5 w-5" />
           </div>
@@ -37,7 +37,7 @@ export function CompilerHeader({ activeLanguage }: CompilerHeaderProps) {
               Online Compiler
             </span>
           </div>
-        </div>
+        </Link>
 
         <div className="h-5 w-px bg-slate-700 hidden sm:block" />
 

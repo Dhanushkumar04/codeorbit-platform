@@ -35,7 +35,7 @@ export function VisualizerHeader() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-4 py-2 text-slate-100">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 hover:opacity-90">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
             <Code2 className="h-5 w-5" />
           </div>
@@ -45,7 +45,7 @@ export function VisualizerHeader() {
           <span className="hidden rounded border border-violet-700/50 bg-violet-950/80 px-2 py-0.5 text-xs font-medium text-violet-300 sm:inline-block">
             Code Visualizer
           </span>
-        </div>
+        </Link>
 
         <nav
           aria-label="Workspace Switcher"
