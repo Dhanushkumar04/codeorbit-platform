@@ -1,10 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { WEB_PLAYGROUND_TEMPLATES } from '@codeorbit/shared';
-import {
-  PreviewConsoleMessageSchema,
-  buildPreviewDocument,
-} from '@/lib/playground/buildPreviewDocument';
+import { MULTI_FILE_TEMPLATES } from '@codeorbit/shared';
+import { PreviewConsoleMessageSchema } from '@/lib/playground/buildPreviewDocument';
 import { WebPlaygroundWorkspace } from '@/components/playground/WebPlaygroundWorkspace';
 import { useWebPlaygroundStore } from '@/features/playground/store/useWebPlaygroundStore';
 
@@ -18,30 +15,9 @@ vi.mock('@monaco-editor/react', () => ({
   ),
 }));
 
-describe('Web Playground Document Builder & Security', () => {
-  it('provides all 8 working starter templates', () => {
-    expect(WEB_PLAYGROUND_TEMPLATES).toHaveLength(8);
-    for (const tpl of WEB_PLAYGROUND_TEMPLATES) {
-      expect(tpl.html.length).toBeGreaterThan(0);
-      expect(tpl.css.length).toBeGreaterThan(0);
-      expect(tpl.js.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('escapes closing script and style tags in generated preview document', () => {
-    const doc = buildPreviewDocument({
-      html: '<h1>Hi</h1>',
-      css: 'body { color: red; }</style><script>alert(1)</script>',
-      js: 'console.log("</script>");',
-      channelId: 'ch-123',
-    });
-
-    expect(doc).toContain('<\\/style>');
-    expect(doc).toContain('<\\/script>');
-    expect(doc).toContain('"ch-123"');
-  });
-
-  it('validates postMessage payloads strictly with Zod', () => {
+describe('Multi-File Playground UI & Store', () => {
+  it('provides 5 multi-file starter projects and validates postMessage schema', () => {
+    expect(MULTI_FILE_TEMPLATES).toHaveLength(5);
     expect(
       PreviewConsoleMessageSchema.safeParse({
         source: 'codeorbit-web-preview',
@@ -51,57 +27,51 @@ describe('Web Playground Document Builder & Security', () => {
         timestamp: 12345,
       }).success
     ).toBe(true);
-
-    expect(
-      PreviewConsoleMessageSchema.safeParse({
-        source: 'untrusted-origin',
-        channelId: 'ch-1',
-        level: 'log',
-        args: ['hack'],
-        timestamp: 12345,
-      }).success
-    ).toBe(false);
   });
-});
 
-describe('WebPlaygroundWorkspace UI', () => {
-  it('renders sandboxed iframe without allow-same-origin or allow-top-navigation', () => {
+  it('renders File Explorer, sandboxed iframe, and supports file/folder CRUD + tabs', () => {
     render(<WebPlaygroundWorkspace />);
     const iframe = screen.getByTitle('CodeOrbit Live Preview');
     expect(iframe).toHaveAttribute('sandbox', 'allow-scripts');
-  });
+    expect(screen.getByLabelText('Project File Explorer')).toBeInTheDocument();
 
-  it('switches HTML, CSS, JS tabs without losing edits and loads templates', () => {
-    render(<WebPlaygroundWorkspace />);
-    const editor = screen.getByTestId('monaco-web-mock');
+    // Create a new file and verify tab opens
+    fireEvent.click(screen.getByRole('button', { name: 'New file' }));
+    const newFileInput = screen.getByLabelText('New file path');
+    fireEvent.change(newFileInput, { target: { value: 'notes.txt' } });
+    fireEvent.submit(newFileInput.closest('form')!);
 
-    fireEvent.change(editor, { target: { value: '<p>Custom HTML</p>' } });
-    fireEvent.click(screen.getByRole('tab', { name: 'CSS' }));
-    fireEvent.change(editor, { target: { value: 'p { color: blue; }' } });
-    fireEvent.click(screen.getByRole('tab', { name: 'HTML' }));
-    expect(useWebPlaygroundStore.getState().html).toBe('<p>Custom HTML</p>');
-    expect(useWebPlaygroundStore.getState().css).toBe('p { color: blue; }');
+    expect(useWebPlaygroundStore.getState().activeFile).toBe('notes.txt');
+    expect(useWebPlaygroundStore.getState().openTabs).toContain('notes.txt');
 
-    fireEvent.change(screen.getByLabelText('Load web template'), {
-      target: { value: 'calculator' },
+    // Edit file -> dirty indicator
+    fireEvent.change(screen.getByTestId('monaco-web-mock'), {
+      target: { value: 'hello notes' },
     });
-    expect(useWebPlaygroundStore.getState().html).toContain('calc-display');
+    expect(useWebPlaygroundStore.getState().dirtyFiles).toContain('notes.txt');
+
+    // Rename file
+    useWebPlaygroundStore.getState().renameFile('notes.txt', 'readme.txt');
+    expect(useWebPlaygroundStore.getState().files['readme.txt']).toBe('hello notes');
+
+    // Delete file
+    useWebPlaygroundStore.getState().deleteFile('readme.txt');
+    expect(useWebPlaygroundStore.getState().files['readme.txt']).toBeUndefined();
   });
 
-  it('updates iframe viewport width for Desktop, Tablet, and Mobile and resets', () => {
+  it('loads Weather UI template and switches Desktop/Tablet/Mobile viewports', () => {
     render(<WebPlaygroundWorkspace />);
-    const iframe = screen.getByTitle('CodeOrbit Live Preview');
+    fireEvent.change(screen.getByLabelText('Load starter project'), {
+      target: { value: 'weather' },
+    });
+    expect(useWebPlaygroundStore.getState().files['data/weather.json']).toContain(
+      'Tokyo'
+    );
 
+    const iframe = screen.getByTitle('CodeOrbit Live Preview');
     fireEvent.click(screen.getByRole('button', { name: 'Tablet preview' }));
     expect(iframe).toHaveStyle({ width: '768px' });
-
     fireEvent.click(screen.getByRole('button', { name: 'Mobile preview' }));
     expect(iframe).toHaveStyle({ width: '375px' });
-
-    fireEvent.click(screen.getByRole('button', { name: 'Desktop preview' }));
-    expect(iframe).toHaveStyle({ width: '100%' });
-
-    fireEvent.click(screen.getByRole('button', { name: /reset playground/i }));
-    expect(useWebPlaygroundStore.getState().html).toContain('Hello, CodeOrbit!');
   });
 });

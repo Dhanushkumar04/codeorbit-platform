@@ -14,7 +14,7 @@
 | F-05 | Python Interactive Shell (REPL) | Compilers | `FREE` | `/compiler/python` | WS/SSE Worker session | `execution_logs` | Not Tested | Research Complete |
 | F-06 | SQL 3-Pane IDE & Sample DB (`/sql`, SQLite 3) | Compilers | `FREE` | `/sql` | `/api/sql/*` (`node:sqlite`) | Session `:memory:` SQLite | Passed (9 Vitest) | Verified |
 | F-07 | HTML/CSS/JS Live Web Playground (`/playground/web`) | Compilers | `FREE` | `/playground/web` | Client sandboxed iframe (`allow-scripts`) | `localStorage` prefs | Passed (6 Vitest + Live Browser) | Verified |
-| F-08 | Code Snippet Share & Shortlinks | Compilers | `SHARED` | `/s/[shortId]` | `/api/snippets` | `code_snippets` | Not Tested | Research Complete |
+| F-08 | Code Sharing & Multi-File Cloud Projects (`/playground/web/project/[id]`) | Playground | `SHARED` | `/playground/web/project/[projectId]` | `/api/projects*` (SQLite) | `projects.db` (`node:sqlite`) | Passed (8 Vitest) | Verified |
 | F-09 | 17-Track Programming Tutorials | Tutorials | `FREE` | `/tutorials/[language]/[slug]` | `/api/tutorials` | `tutorials`, `tutorial_lessons` | Not Tested | Research Complete |
 | F-10 | Runnable Lesson Examples & TOC | Tutorials | `FREE` | `/tutorials/[language]/[slug]` | `/api/execute` | `tutorial_examples` | Not Tested | Research Complete |
 | F-11 | Searchable Reference Materials | References | `FREE` | `/tutorials/[language]/references` | `/api/references` | `reference_entries` | Not Tested | Research Complete |

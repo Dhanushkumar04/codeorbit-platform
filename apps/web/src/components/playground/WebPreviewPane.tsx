@@ -2,10 +2,8 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import { Monitor, RefreshCw, Smartphone, Tablet } from 'lucide-react';
-import {
-  PreviewConsoleMessageSchema,
-  buildPreviewDocument,
-} from '@/lib/playground/buildPreviewDocument';
+import { PreviewConsoleMessageSchema } from '@/lib/playground/buildPreviewDocument';
+import { buildMultiFilePreviewDocument } from '@/lib/playground/buildMultiFilePreview';
 import {
   ViewportMode,
   useWebPlaygroundStore,
@@ -19,9 +17,7 @@ const VIEWPORT_WIDTHS: Record<ViewportMode, string> = {
 
 export function WebPreviewPane() {
   const {
-    committedHtml,
-    committedCss,
-    committedJs,
+    committedFiles,
     channelId,
     runNonce,
     viewport,
@@ -34,18 +30,15 @@ export function WebPreviewPane() {
 
   const srcDoc = useMemo(
     () =>
-      buildPreviewDocument({
-        html: committedHtml,
-        css: committedCss,
-        js: committedJs,
+      buildMultiFilePreviewDocument({
+        files: committedFiles,
         channelId,
       }),
-    [committedHtml, committedCss, committedJs, channelId]
+    [committedFiles, channelId]
   );
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      // Only accept messages from our active sandboxed iframe instance
       if (
         !iframeRef.current?.contentWindow ||
         event.source !== iframeRef.current.contentWindow

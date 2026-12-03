@@ -26,3 +26,8 @@
 - Implemented `sandbox="allow-scripts"` iframe isolation with `</script>`/`</style>` escaping and Zod-validated `postMessage` console/error capture.
 - Added 3-way workspace navigation (`Compiler` ↔ `SQL IDE` ↔ `Web Playground`).
 - Verified with `tsc --noEmit`, `eslint`, `next build`, 27/27 Vitest tests, and live browser E2E testing on `http://localhost:3000/playground/web`.
+
+## 2026-12-03 — Phase 5: Multi-File Playground & Code Sharing (`feature/multi-file-playground`)
+- Upgraded `/playground/web` with nested `FileExplorer`, multi-tab `MultiFileEditorPane`, `buildMultiFilePreviewDocument` (resolving local CSS, JS, and `.json`/`.txt` virtual `fetch`), 5 multi-file starter templates, and `JSZip` import/export.
+- Added SQLite-backed project persistence (`/api/projects`, `/api/projects/[id]`) with owner-token SHA-256 access control, `PUBLIC_READONLY`/`PRIVATE` visibility, and shareable `/playground/web/project/[projectId]` route.
+- Verified with `tsc --noEmit`, `eslint`, `next build`, and 29/29 Vitest tests (including real SQLite project API & ZIP security tests).

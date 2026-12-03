@@ -18,5 +18,8 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Local SQLite project storage
+apps/web/.data/
+
 # Nested reference repo
 rea/
