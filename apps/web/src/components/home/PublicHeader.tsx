@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Activity,
+  Award,
   BookMarked,
   BookOpen,
   Code2,
@@ -17,6 +18,7 @@ import {
   Menu,
   Moon,
   Sun,
+  Swords,
   Terminal,
   X,
 } from 'lucide-react';
@@ -25,13 +27,15 @@ const NAV_ITEMS = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/learn', label: 'Learning', icon: BookOpen, matchPrefix: '/learn' },
   { href: '/reference', label: 'Reference', icon: BookMarked, matchPrefix: '/reference' },
+  { href: '/practice', label: 'Practice', icon: Swords, matchPrefix: '/practice' },
+  { href: '/assessments', label: 'Assessments', icon: Award, matchPrefix: '/assessments' },
   { href: '/pro', label: 'PRO', icon: Crown, matchPrefix: '/pro' },
   { href: '/pro/paths', label: 'Paths', icon: Compass, matchPrefix: '/pro/paths' },
   { href: '/pro/courses', label: 'Courses', icon: GraduationCap, matchPrefix: '/pro/courses' },
   { href: '/compiler/python', label: 'Compiler', icon: Terminal, matchPrefix: '/compiler' },
   { href: '/sql', label: 'SQL IDE', icon: Database, matchPrefix: '/sql' },
-  { href: '/playground/web', label: 'Web Playground', icon: Globe, matchPrefix: '/playground' },
-  { href: '/visualizer', label: 'Code Visualizer', icon: Activity, matchPrefix: '/visualizer' },
+  { href: '/playground/web', label: 'Web', icon: Globe, matchPrefix: '/playground' },
+  { href: '/visualizer', label: 'Visualizer', icon: Activity, matchPrefix: '/visualizer' },
 ];
 
 export function PublicHeader() {

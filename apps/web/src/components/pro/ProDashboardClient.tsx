@@ -395,8 +395,22 @@ export function ProDashboardClient({
               <span>Reference Docs</span>
             </Link>
             <Link
+              href="/practice"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-sm font-medium hover:border-indigo-500"
+            >
+              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+              <span>Coding Challenges</span>
+            </Link>
+            <Link
+              href="/assessments"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-sm font-medium hover:border-indigo-500"
+            >
+              <BookMarked className="h-4 w-4 text-indigo-500" />
+              <span>Skill Assessments</span>
+            </Link>
+            <Link
               href="/compiler/python"
-              className="flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-sm font-medium hover:border-indigo-500"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-sm font-medium hover:border-indigo-500"
             >
               <Terminal className="h-4 w-4 text-indigo-500" />
               <span>Online Compiler</span>
