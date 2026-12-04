@@ -19,10 +19,10 @@ This matrix mirrors [FEATURE_VERIFICATION_MATRIX.md](./FEATURE_VERIFICATION_MATR
 | F-13 | Public Code Visualizer (Python, C, JS, Java, SQL, DSA) | Visualizer | `SHARED` | `/visualizer/[language]` | `/api/visualize` + Tracer | `visualizer_presets` | Not Tested | Research Complete |
 | F-14 | User Authentication (Email/Password, Session, Reset) | Auth | `SHARED` | `/login`, `/signup`, `/reset-password` | `/api/auth/*` | `users`, `sessions`, `profiles` | Not Tested | Research Complete |
 | F-15 | User Dashboard & Real Progress | Dashboard | `SHARED` | `/dashboard` | `/api/dashboard` | `lesson_progress`, `bookmarks` | Not Tested | Research Complete |
-| F-16 | Free Trial & Entitlement Engine | Billing/Auth | `FREE_TRIAL` | `/pricing`, `/settings` | `EntitlementService` | `subscriptions` | Not Tested | Research Complete |
-| F-17 | PRO Course Catalog & Faceted Filters | Courses | `SHARED` | `/catalog` | `/api/courses` | `courses`, `programming_languages` | Not Tested | Research Complete |
-| F-18 | Guided Learning Paths & Skill Tracks | Courses | `PRO` | `/paths/[slug]` | `/api/paths` | `learning_paths`, `learning_path_courses` | Not Tested | Research Complete |
-| F-19 | Interactive Split-Screen Lessons | Courses | `PRO` | `/learn/[course]/[lesson]` | `/api/lessons/[id]/submit` | `course_lessons`, `lesson_progress` | Not Tested | Research Complete |
+| F-16 | Free Trial & Entitlement Engine | Billing/Auth | `FREE_TRIAL` | `/pro/courses/[slug]/learn` | `entitlements.ts` | Server-side evaluation | Passed (Vitest + E2E) | Phase 10 Core Complete (No billing/auth yet) |
+| F-17 | PRO Course Catalog & Faceted Filters | Courses | `SHARED` | `/pro/courses` | `/api/pro/courses` | `courses.ts` (43 courses) | Passed (Vitest + E2E) | Phase 10 Complete |
+| F-18 | Guided Learning Paths & Skill Tracks | Courses | `PRO` | `/pro/paths`, `/pro/paths/[slug]` | `/api/pro/paths` | `paths.ts` (6 paths) | Passed (Vitest + E2E) | Phase 10 Complete |
+| F-19 | Interactive Split-Screen Lessons | Courses | `PRO` | `/pro/courses/[slug]/learn` | `/api/pro/courses/[slug]/lessons/[lessonSlug]` | `pro_progress.db` + 48 lessons | Passed (Vitest + E2E) | Phase 10 Complete (3 full courses) |
 | F-20 | Multi-File Cloud Playground (`/playground`) | Playground | `PRO` | `/playground/[id]` | `/api/playground/*` | `playground_projects`, `playground_files` | Not Tested | Research Complete |
 | F-21 | Coding Challenges & Hidden Test Runner | Challenges | `PRO` | `/challenges/[lang]/[slug]` | `/api/challenges/[id]/submit` | `challenges`, `challenge_test_cases`, `submissions` | Not Tested | Research Complete |
 | F-22 | XP, Streaks, Badges & Leaderboards | Gamification | `PRO` | `/leaderboard`, `/dashboard` | `/api/gamification/*` | `xp_transactions`, `user_streaks`, `achievements`, `leaderboard_snapshots` | Not Tested | Research Complete |
