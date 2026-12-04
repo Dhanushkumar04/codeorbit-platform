@@ -8,8 +8,11 @@ import {
   BookMarked,
   BookOpen,
   Code2,
+  Compass,
+  Crown,
   Database,
   Globe,
+  GraduationCap,
   Home,
   Menu,
   Moon,
@@ -22,6 +25,9 @@ const NAV_ITEMS = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/learn', label: 'Learning', icon: BookOpen, matchPrefix: '/learn' },
   { href: '/reference', label: 'Reference', icon: BookMarked, matchPrefix: '/reference' },
+  { href: '/pro', label: 'PRO', icon: Crown, matchPrefix: '/pro' },
+  { href: '/pro/paths', label: 'Paths', icon: Compass, matchPrefix: '/pro/paths' },
+  { href: '/pro/courses', label: 'Courses', icon: GraduationCap, matchPrefix: '/pro/courses' },
   { href: '/compiler/python', label: 'Compiler', icon: Terminal, matchPrefix: '/compiler' },
   { href: '/sql', label: 'SQL IDE', icon: Database, matchPrefix: '/sql' },
   { href: '/playground/web', label: 'Web Playground', icon: Globe, matchPrefix: '/playground' },
@@ -45,13 +51,16 @@ export function PublicHeader() {
 
   const isActive = (item: (typeof NAV_ITEMS)[number]) => {
     if (item.href === '/') return pathname === '/';
+    if (item.href === '/pro') {
+      return pathname === '/pro';
+    }
     return item.matchPrefix ? pathname.startsWith(item.matchPrefix) : pathname === item.href;
   };
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           <Link
             href="/"
             className="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg"
@@ -64,7 +73,7 @@ export function PublicHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = isActive(item);
@@ -73,13 +82,13 @@ export function PublicHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     active
                       ? 'bg-indigo-600 text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-3.5 w-3.5" />
                   <span>{item.label}</span>
                 </Link>
               );
@@ -114,7 +123,7 @@ export function PublicHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 p-2 text-slate-700 dark:text-slate-200 md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 p-2 text-slate-700 dark:text-slate-200 xl:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -125,7 +134,7 @@ export function PublicHeader() {
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile Navigation"
-          className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 md:hidden space-y-1"
+          className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 xl:hidden space-y-1"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;

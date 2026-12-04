@@ -32,6 +32,21 @@ export function PublicFooter() {
             </h3>
             <ul className="mt-3 space-y-2 text-xs">
               <li>
+                <Link href="/pro" className="hover:text-indigo-500">
+                  CodeOrbit PRO Dashboard
+                </Link>
+              </li>
+              <li>
+                <Link href="/pro/paths" className="hover:text-indigo-500">
+                  PRO Learning Paths
+                </Link>
+              </li>
+              <li>
+                <Link href="/pro/courses" className="hover:text-indigo-500">
+                  PRO Premium Courses
+                </Link>
+              </li>
+              <li>
                 <Link href="/learn" className="hover:text-indigo-500">
                   Programming Tutorials
                 </Link>

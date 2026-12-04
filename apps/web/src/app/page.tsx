@@ -2,6 +2,7 @@ import { PublicHeader } from '@/components/home/PublicHeader';
 import { HeroSection } from '@/components/home/HeroSection';
 import { ToolsShowcase } from '@/components/home/ToolsShowcase';
 import { LearningSection } from '@/components/home/LearningSection';
+import { ProLearningSection } from '@/components/home/ProLearningSection';
 import { ReferenceSection } from '@/components/home/ReferenceSection';
 import { LanguagesSection } from '@/components/home/LanguagesSection';
 import { BenefitsAndSteps } from '@/components/home/BenefitsAndSteps';
@@ -16,6 +17,7 @@ export default function HomePage() {
         <HeroSection />
         <ToolsShowcase />
         <LearningSection />
+        <ProLearningSection />
         <ReferenceSection />
         <LanguagesSection />
         <BenefitsAndSteps />
