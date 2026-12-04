@@ -32,3 +32,9 @@ The platform will be built incrementally across three testable layers (Free -> P
 ## Phase 11 (Coding Challenges, Practice Problems & Assessments) — Completed
 - **Status:** Complete (`feature/coding-challenges-assessments`)
 - **Delivered:** `/practice`, `/practice/[slug]`, `/practice/topics`, `/practice/topics/[slug]`, `/practice/dashboard` (100 original coding problems: 40 Easy, 40 Medium, 20 Hard; automated Judge0 judging with bounded concurrency & hidden test protection; submission history & bookmarks), and `/assessments`, `/assessments/[slug]`, `/assessments/[slug]/attempt`, `/assessments/[slug]/result/[attemptId]` (10 assessments: 8 published, 2 upcoming; server-enforced deadlines, immutable submitted attempts, MCQ + coding scoring).
+
+---
+
+## Phase 12 (Projects, Gamification & Certificates) — Completed
+- **Status:** Complete (`feature/projects-gamification-certificates`)
+- **Delivered:** `/projects`, `/projects/[slug]`, `/projects/[slug]/workspace`, `/projects/[slug]/submission`, `/projects/dashboard` (15 original guided projects: 5 Beginner, 5 Intermediate, 5 Advanced; 12 Free, 3 PRO; Phase 5 Multi-file Playground reuse; server-side milestone & submission verification); `/gamification` (server-authoritative idempotent XP ledger, quadratic level formula, IANA timezone-aware daily streaks, 22 achievements wired across Phases 10–12); `/certificates`, `/certificates/[certificateId]`, `/certificates/verify/[verificationCode]` (server-verified eligibility, pure-TS A4 Landscape PDF 1.4 generator with 29×29 QR matrix, public verification, and revocation).
