@@ -8,3 +8,4 @@ export * from './tutorials';
 export * from './references';
 export * from './pro';
 export * from './practice';
+export * from './phase12';
