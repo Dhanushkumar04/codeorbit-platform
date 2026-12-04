@@ -12,6 +12,7 @@ import {
   Compass,
   Crown,
   Database,
+  FolderGit2,
   Globe,
   GraduationCap,
   Home,
@@ -20,6 +21,7 @@ import {
   Sun,
   Swords,
   Terminal,
+  Trophy,
   X,
 } from 'lucide-react';
 
@@ -29,11 +31,14 @@ const NAV_ITEMS = [
   { href: '/reference', label: 'Reference', icon: BookMarked, matchPrefix: '/reference' },
   { href: '/practice', label: 'Practice', icon: Swords, matchPrefix: '/practice' },
   { href: '/assessments', label: 'Assessments', icon: Award, matchPrefix: '/assessments' },
+  { href: '/projects', label: 'Projects', icon: FolderGit2, matchPrefix: '/projects' },
+  { href: '/gamification', label: 'XP & Badges', icon: Trophy, matchPrefix: '/gamification' },
+  { href: '/certificates', label: 'Certificates', icon: Award, matchPrefix: '/certificates' },
   { href: '/pro', label: 'PRO', icon: Crown, matchPrefix: '/pro' },
   { href: '/pro/paths', label: 'Paths', icon: Compass, matchPrefix: '/pro/paths' },
   { href: '/pro/courses', label: 'Courses', icon: GraduationCap, matchPrefix: '/pro/courses' },
   { href: '/compiler/python', label: 'Compiler', icon: Terminal, matchPrefix: '/compiler' },
-  { href: '/sql', label: 'SQL IDE', icon: Database, matchPrefix: '/sql' },
+  { href: '/sql', label: 'SQL', icon: Database, matchPrefix: '/sql' },
   { href: '/playground/web', label: 'Web', icon: Globe, matchPrefix: '/playground' },
   { href: '/visualizer', label: 'Visualizer', icon: Activity, matchPrefix: '/visualizer' },
 ];

@@ -409,6 +409,27 @@ export function ProDashboardClient({
               <span>Skill Assessments</span>
             </Link>
             <Link
+              href="/projects"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-sm font-medium hover:border-indigo-500"
+            >
+              <Layers className="h-4 w-4 text-indigo-500" />
+              <span>Guided Projects</span>
+            </Link>
+            <Link
+              href="/gamification"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-sm font-medium hover:border-indigo-500"
+            >
+              <CheckCircle2 className="h-4 w-4 text-amber-500" />
+              <span>XP &amp; Achievements</span>
+            </Link>
+            <Link
+              href="/certificates"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-sm font-medium hover:border-indigo-500"
+            >
+              <Compass className="h-4 w-4 text-emerald-500" />
+              <span>Certificates</span>
+            </Link>
+            <Link
               href="/compiler/python"
               className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 text-sm font-medium hover:border-indigo-500"
             >

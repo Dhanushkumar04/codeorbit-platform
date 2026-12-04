@@ -47,6 +47,21 @@ export function PublicFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/projects" className="hover:text-indigo-500">
+                  Guided Projects
+                </Link>
+              </li>
+              <li>
+                <Link href="/gamification" className="hover:text-indigo-500">
+                  XP &amp; Achievements
+                </Link>
+              </li>
+              <li>
+                <Link href="/certificates" className="hover:text-indigo-500">
+                  Certificates
+                </Link>
+              </li>
+              <li>
                 <Link href="/pro" className="hover:text-indigo-500">
                   CodeOrbit PRO Dashboard
                 </Link>
