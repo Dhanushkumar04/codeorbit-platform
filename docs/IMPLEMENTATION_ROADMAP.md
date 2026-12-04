@@ -26,3 +26,9 @@ The platform will be built incrementally across three testable layers (Free -> P
 ## Phase 10 (CodeOrbit PRO Learning Paths & Premium Course Platform) — Completed
 - **Status:** Complete (`feature/pro-learning-platform`)
 - **Delivered:** `/pro` dashboard, `/pro/paths` & `/pro/paths/[slug]` (6 learning paths), `/pro/courses` & `/pro/courses/[slug]` (43 course records, 3 complete courses with 48 lessons), `/pro/courses/[slug]/learn` (interactive Judge0 & SQLite execution), local anonymous progress persistence (`pro_progress.db` + Zustand), and server-side entitlement enforcement (`FREE`, `PRO_PREVIEW`, `PRO_DEMO_ACCESS`, `PRO_LOCKED`).
+
+---
+
+## Phase 11 (Coding Challenges, Practice Problems & Assessments) — Completed
+- **Status:** Complete (`feature/coding-challenges-assessments`)
+- **Delivered:** `/practice`, `/practice/[slug]`, `/practice/topics`, `/practice/topics/[slug]`, `/practice/dashboard` (100 original coding problems: 40 Easy, 40 Medium, 20 Hard; automated Judge0 judging with bounded concurrency & hidden test protection; submission history & bookmarks), and `/assessments`, `/assessments/[slug]`, `/assessments/[slug]/attempt`, `/assessments/[slug]/result/[attemptId]` (10 assessments: 8 published, 2 upcoming; server-enforced deadlines, immutable submitted attempts, MCQ + coding scoring).

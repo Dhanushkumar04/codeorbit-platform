@@ -24,9 +24,9 @@ This matrix mirrors [FEATURE_VERIFICATION_MATRIX.md](./FEATURE_VERIFICATION_MATR
 | F-18 | Guided Learning Paths & Skill Tracks | Courses | `PRO` | `/pro/paths`, `/pro/paths/[slug]` | `/api/pro/paths` | `paths.ts` (6 paths) | Passed (Vitest + E2E) | Phase 10 Complete |
 | F-19 | Interactive Split-Screen Lessons | Courses | `PRO` | `/pro/courses/[slug]/learn` | `/api/pro/courses/[slug]/lessons/[lessonSlug]` | `pro_progress.db` + 48 lessons | Passed (Vitest + E2E) | Phase 10 Complete (3 full courses) |
 | F-20 | Multi-File Cloud Playground (`/playground`) | Playground | `PRO` | `/playground/[id]` | `/api/playground/*` | `playground_projects`, `playground_files` | Not Tested | Research Complete |
-| F-21 | Coding Challenges & Hidden Test Runner | Challenges | `PRO` | `/challenges/[lang]/[slug]` | `/api/challenges/[id]/submit` | `challenges`, `challenge_test_cases`, `submissions` | Not Tested | Research Complete |
+| F-21 | Coding Challenges & Hidden Test Runner | Challenges | `PRO` | `/practice`, `/practice/[slug]` | `/api/practice/submit` | `practice_submissions`, `practice_bookmarks` | Passed (Vitest + E2E) | Phase 11 Complete (100 problems) |
 | F-22 | XP, Streaks, Badges & Leaderboards | Gamification | `PRO` | `/leaderboard`, `/dashboard` | `/api/gamification/*` | `xp_transactions`, `user_streaks`, `achievements`, `leaderboard_snapshots` | Not Tested | Research Complete |
-| F-23 | Skill Assessments & Quizzes | Assessments | `PRO` | `/assessments/[slug]` | `/api/quizzes/[id]/attempt` | `quizzes`, `quiz_questions`, `quiz_attempts` | Not Tested | Research Complete |
+| F-23 | Skill Assessments & Quizzes | Assessments | `PRO` | `/assessments`, `/assessments/[slug]` | `/api/assessments/*` | `assessment_attempts`, `assessment_answers` | Passed (Vitest + E2E) | Phase 11 Complete (8 published, 2 upcoming) |
 | F-24 | Interview Preparation Collections | Interview | `PRO` | `/interview-prep/[slug]` | `/api/interview/*` | `courses`, `exercises` | Not Tested | Research Complete |
 | F-25 | Guided Portfolio Projects | Projects | `PRO` | `/projects/[slug]` | `/api/projects/*` | `projects`, `project_steps` | Not Tested | Research Complete |
 | F-26 | sensAI Contextual Coding Tutor | AI | `PRO` | Embedded Drawer | `/api/ai/assist` | `ai_usage` | Not Tested | Research Complete |
