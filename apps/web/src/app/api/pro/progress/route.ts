@@ -10,6 +10,8 @@ import {
   getCourseProgressForOwner,
   mutateCourseProgress,
 } from '@/lib/pro/progressStore';
+import { rewardLearningActivity } from '@/lib/gamification/service';
+import { XP_REWARDS } from '@/lib/gamification/xpAndLevels';
 
 export async function GET(req: NextRequest) {
   const { token, isNew } = resolveOwnerToken(req);
@@ -64,7 +66,28 @@ async function handleProgressMutation(req: NextRequest) {
       ownerToken: token,
       ...parsed.data,
     });
-    const res = NextResponse.json({ progress }, { status: 200 });
+    let reward = null;
+    if (parsed.data.action === 'complete' && parsed.data.lessonId) {
+      reward = rewardLearningActivity({
+        ownerToken: token,
+        activityType: 'TUTORIAL_LESSON',
+        activityId: parsed.data.lessonId,
+        xpAmount: XP_REWARDS.TUTORIAL_LESSON,
+        idempotencyKey: `lesson:${parsed.data.courseId}:${parsed.data.lessonId}`,
+        description: `Completed lesson ${parsed.data.lessonSlug ?? parsed.data.lessonId}`,
+      });
+      if (progress.completedAt) {
+        rewardLearningActivity({
+          ownerToken: token,
+          activityType: 'COURSE_COMPLETE',
+          activityId: parsed.data.courseId,
+          xpAmount: XP_REWARDS.COURSE_COMPLETE,
+          idempotencyKey: `course:${parsed.data.courseId}`,
+          description: `Completed course ${parsed.data.courseId}`,
+        });
+      }
+    }
+    const res = NextResponse.json({ progress, reward }, { status: 200 });
     return attachOwnerCookie(res, token, isNew);
   } catch (err) {
     const message =

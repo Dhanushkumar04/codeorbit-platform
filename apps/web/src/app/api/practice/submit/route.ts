@@ -11,6 +11,9 @@ import {
   getRawProblemBySlug,
 } from '@/lib/practice/problems';
 import { recordSubmission } from '@/lib/practice/practiceStore';
+import { rewardLearningActivity } from '@/lib/gamification/service';
+import { XP_REWARDS } from '@/lib/gamification/xpAndLevels';
+import { evaluateAndUnlockAchievements } from '@/lib/gamification/achievements';
 
 export async function POST(req: NextRequest) {
   const clientIp =
@@ -88,7 +91,21 @@ export async function POST(req: NextRequest) {
       testResults: judged.testResults,
     });
 
-    const res = NextResponse.json({ submission }, { status: 200 });
+    let reward = null;
+    if (judged.verdict === 'ACCEPTED') {
+      reward = rewardLearningActivity({
+        ownerToken: token,
+        activityType: 'CODING_CHALLENGE',
+        activityId: problem.id,
+        xpAmount: XP_REWARDS.CODING_CHALLENGE,
+        idempotencyKey: `challenge:${problem.id}`,
+        description: `Solved coding challenge: ${problem.title}`,
+      });
+    } else {
+      evaluateAndUnlockAchievements(token);
+    }
+
+    const res = NextResponse.json({ submission, reward }, { status: 200 });
     return attachOwnerCookie(res, token, isNew);
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Judging service unavailable';
