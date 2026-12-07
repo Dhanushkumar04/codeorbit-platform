@@ -5,6 +5,7 @@ import { LearningSection } from '@/components/home/LearningSection';
 import { ProLearningSection } from '@/components/home/ProLearningSection';
 import { PracticeSection } from '@/components/home/PracticeSection';
 import { ProjectsSection } from '@/components/home/ProjectsSection';
+import { AiLearningSection } from '@/components/home/AiLearningSection';
 import { ReferenceSection } from '@/components/home/ReferenceSection';
 import { LanguagesSection } from '@/components/home/LanguagesSection';
 import { BenefitsAndSteps } from '@/components/home/BenefitsAndSteps';
@@ -22,6 +23,7 @@ export default function HomePage() {
         <ProLearningSection />
         <PracticeSection />
         <ProjectsSection />
+        <AiLearningSection />
         <ReferenceSection />
         <LanguagesSection />
         <BenefitsAndSteps />
