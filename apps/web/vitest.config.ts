@@ -13,6 +13,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, './src'),
       '@codeorbit/shared': path.resolve(__dirname, '../../packages/shared/src/index.ts'),
+      '@codeorbit/ai': path.resolve(__dirname, '../../packages/ai/src/index.ts'),
     },
   },
 });
