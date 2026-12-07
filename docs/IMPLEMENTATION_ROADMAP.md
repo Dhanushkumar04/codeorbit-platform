@@ -38,3 +38,9 @@ The platform will be built incrementally across three testable layers (Free -> P
 ## Phase 12 (Projects, Gamification & Certificates) — Completed
 - **Status:** Complete (`feature/projects-gamification-certificates`)
 - **Delivered:** `/projects`, `/projects/[slug]`, `/projects/[slug]/workspace`, `/projects/[slug]/submission`, `/projects/dashboard` (15 original guided projects: 5 Beginner, 5 Intermediate, 5 Advanced; 12 Free, 3 PRO; Phase 5 Multi-file Playground reuse; server-side milestone & submission verification); `/gamification` (server-authoritative idempotent XP ledger, quadratic level formula, IANA timezone-aware daily streaks, 22 achievements wired across Phases 10–12); `/certificates`, `/certificates/[certificateId]`, `/certificates/verify/[verificationCode]` (server-verified eligibility, pure-TS A4 Landscape PDF 1.4 generator with 29×29 QR matrix, public verification, and revocation).
+
+---
+
+## Phase 13 (AI Learning Features — AI Tutor, SensAI & AI Lab) — Completed
+- **Status:** Complete (`feature/ai-learning-platform`)
+- **Delivered:** Provider-independent `packages/ai` (`gemini`, `openai`, `compatible` via Node 22 `fetch`, SSE streaming, fallback, Zod structured JSON parsing); `/ai-tutor`, `/ai-tutor/chat/[conversationId]`, `/ai-tutor/history`, `/ai-tutor/settings` (7 tutor modes, context attachment, persistent owner-isolated history); `/sensai`, `/sensai/assessment`, `/sensai/roadmap`, `/sensai/insights`, `/sensai/recommendations` (16-skill taxonomy, deterministic scoring, server-scored assessments, versioned roadmaps); `/ai-lab`, `/ai-lab/history`, `/ai-lab/[sessionId]` (Monaco editor + diff preview with Accept/Reject, 10 AI actions, Judge0 execution).
