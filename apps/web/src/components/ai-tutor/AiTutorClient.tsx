@@ -46,6 +46,37 @@ const SUGGESTED_QUESTIONS = [
   'Give me a hint for Two Sum without spoiling the full code.',
 ];
 
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-slate-900 dark:text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={i} className="italic">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={i}
+          className="rounded bg-slate-200/80 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[12px] text-indigo-700 dark:text-indigo-300"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
+
 function renderMessageContent(content: string, onCopyCode: (code: string) => void) {
   const segments = content.split(/(```[\s\S]*?```)/g);
   return segments.map((seg, idx) => {
@@ -76,10 +107,35 @@ function renderMessageContent(content: string, onCopyCode: (code: string) => voi
         </div>
       );
     }
+
+    const lines = seg.split(/\r?\n/);
     return (
-      <p key={idx} className="whitespace-pre-wrap break-words text-sm leading-relaxed">
-        {seg}
-      </p>
+      <div key={idx} className="space-y-1.5 text-sm leading-relaxed">
+        {lines.map((line, lIdx) => {
+          const trimmed = line.trim();
+          if (!trimmed) return <div key={lIdx} className="h-1" />;
+          if (/^#{1,3}\s+/.test(trimmed)) {
+            return (
+              <h4 key={lIdx} className="font-bold text-slate-900 dark:text-white pt-1">
+                {renderInlineMarkdown(trimmed.replace(/^#{1,3}\s+/, ''))}
+              </h4>
+            );
+          }
+          if (/^[-*]\s+/.test(trimmed)) {
+            return (
+              <div key={lIdx} className="flex items-start gap-2 pl-2">
+                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0" />
+                <span className="break-words">{renderInlineMarkdown(trimmed.replace(/^[-*]\s+/, ''))}</span>
+              </div>
+            );
+          }
+          return (
+            <p key={lIdx} className="break-words">
+              {renderInlineMarkdown(line)}
+            </p>
+          );
+        })}
+      </div>
     );
   });
 }
