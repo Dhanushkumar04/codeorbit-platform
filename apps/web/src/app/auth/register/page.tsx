@@ -32,6 +32,8 @@ export default function RegisterPage() {
       }
       router.push('/institutions');
       router.refresh();
+    } catch {
+      setError('Unable to reach the registration service. Please try again.');
     } finally {
       setLoading(false);
     }

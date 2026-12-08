@@ -31,6 +31,8 @@ export default function LoginPage() {
       }
       router.push('/institutions');
       router.refresh();
+    } catch {
+      setError('Unable to reach the sign-in service. Please try again.');
     } finally {
       setLoading(false);
     }
