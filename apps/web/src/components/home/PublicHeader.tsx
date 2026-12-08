@@ -224,9 +224,23 @@ export function PublicHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(true);
+  const [currentUser, setCurrentUser] = useState<{ name: string; email: string } | null>(null);
   const navRef = useRef<HTMLDivElement | null>(null);
 
   const appName = process.env.NEXT_PUBLIC_APP_NAME || 'CodeOrbit';
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/auth/me')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { user?: { name: string; email: string } | null } | null) => {
+        if (active) setCurrentUser(d?.user ?? null);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -371,13 +385,23 @@ export function PublicHeader() {
             )}
           </button>
 
-          <Link
-            href="/auth/login"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition"
-          >
-            <LogIn className="h-4 w-4" />
-            <span>Sign In</span>
-          </Link>
+          {currentUser ? (
+            <Link
+              href="/account"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition"
+            >
+              <User className="h-4 w-4 text-indigo-500" />
+              <span>{currentUser.name}</span>
+            </Link>
+          ) : (
+            <Link
+              href="/auth/login"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition"
+            >
+              <LogIn className="h-4 w-4" />
+              <span>Sign In</span>
+            </Link>
+          )}
 
           <Link
             href="/compiler/python"
