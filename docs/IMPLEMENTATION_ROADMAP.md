@@ -50,3 +50,9 @@ The platform will be built incrementally across three testable layers (Free -> P
 ## Phase 14 (Institutional & Educator Platform) — Completed
 - **Status:** Complete (`feature/institutional-educator-platform`)
 - **Delivered:** Node.js 22 `scrypt` + DB-backed `HttpOnly` session authentication (`/auth/register`, `/auth/login`, `/auth/forgot-password`, `/auth/reset-password`, `/account`, `/account/security`), centralized RBAC (`OWNER`, `ADMIN`, `EDUCATOR`, `TEACHING_ASSISTANT`, `STUDENT`), versioned multi-tenant SQLite schema (`phase14.db`), organization onboarding & invitations (`/institutions`, `/institutions/[organizationSlug]`), classrooms & hashed join codes (`/classroom/[classroomId]`, `/educator`), assignments, versioned submissions, grading, classroom/org analytics, formula-safe CSV grade export, and audit logging.
+
+---
+
+## Phase 15 (Production Hardening, Super-Admin & Deployment Readiness) — Completed
+- **Status:** Complete (`feature/production-hardening`)
+- **Delivered:** Auth & CSRF security audit (`verifySameOriginRequest`), structured redacting logger, `/api/health`, PostgreSQL driver/migration adapter, Resend email delivery adapter, and audited `SUPER_ADMIN` platform console (`/admin`, `/api/admin/overview`, `/api/admin/users`, `/api/admin/organizations`).
