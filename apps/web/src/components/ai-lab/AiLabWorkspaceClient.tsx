@@ -156,7 +156,7 @@ export function AiLabWorkspaceClient({ initialSessionId }: { initialSessionId?: 
       const res = await fetch('/api/execute', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ language, code, stdin: '' }),
+        body: JSON.stringify({ language, sourceCode: code, stdin: '' }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         stdout?: string;
