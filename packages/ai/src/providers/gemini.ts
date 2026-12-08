@@ -91,57 +91,70 @@ export class GeminiAiProvider implements AiProvider {
 
   async generateText(request: AiGenerateRequest): Promise<AiGenerateResponse> {
     const timeoutMs = request.timeoutMs ?? this.defaultTimeoutMs;
-    const { signal, cleanup } = withTimeoutSignal(timeoutMs, request.signal);
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.model)}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
+    const maxAttempts = 3;
 
-    try {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(buildGeminiPayload(request, this.defaultMaxOutputTokens)),
-        signal,
-      });
-
-      if (!response.ok) {
-        const errText = await response.text().catch(() => '');
-        throw mapHttpError(response.status, errText);
-      }
-
-      const data = (await response.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
-          finishReason?: string;
-        }>;
-        usageMetadata?: {
-          promptTokenCount?: number;
-          candidatesTokenCount?: number;
-          totalTokenCount?: number;
-        };
-      };
-
-      const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
-      if (!text.trim()) {
-        throw new AiProviderError('AI_INVALID_RESPONSE', 'Gemini returned an empty response.');
-      }
-
-      return {
-        text,
-        provider: this.name,
-        model: this.model,
-        usage: mapGeminiUsage(data.usageMetadata),
-        finishReason: data.candidates?.[0]?.finishReason,
-      };
-    } catch (err) {
-      if (err instanceof AiProviderError) throw err;
-      if (err instanceof Error && err.name === 'AbortError') {
-        throw new AiProviderError('AI_PROVIDER_TIMEOUT', 'Gemini request timed out or was cancelled.', {
-          cause: err,
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const { signal, cleanup } = withTimeoutSignal(timeoutMs, request.signal);
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(buildGeminiPayload(request, this.defaultMaxOutputTokens)),
+          signal,
         });
+
+        if (!response.ok) {
+          const errText = await response.text().catch(() => '');
+          if (response.status >= 500 && attempt < maxAttempts && !request.signal?.aborted) {
+            await new Promise((r) => setTimeout(r, attempt * 600));
+            continue;
+          }
+          throw mapHttpError(response.status, errText);
+        }
+
+        const data = (await response.json()) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ text?: string }> };
+            finishReason?: string;
+          }>;
+          usageMetadata?: {
+            promptTokenCount?: number;
+            candidatesTokenCount?: number;
+            totalTokenCount?: number;
+          };
+        };
+
+        const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
+        if (!text.trim()) {
+          throw new AiProviderError('AI_INVALID_RESPONSE', 'Gemini returned an empty response.');
+        }
+
+        return {
+          text,
+          provider: this.name,
+          model: this.model,
+          usage: mapGeminiUsage(data.usageMetadata),
+          finishReason: data.candidates?.[0]?.finishReason,
+        };
+      } catch (err) {
+        if (err instanceof AiProviderError) throw err;
+        if (err instanceof Error && err.name === 'AbortError') {
+          throw new AiProviderError('AI_PROVIDER_TIMEOUT', 'Gemini request timed out or was cancelled.', {
+            cause: err,
+          });
+        }
+        if (attempt < maxAttempts && !request.signal?.aborted) {
+          await new Promise((r) => setTimeout(r, attempt * 600));
+          continue;
+        }
+        throw new AiProviderError('AI_PROVIDER_ERROR', 'Failed to reach Gemini API.', { cause: err });
+      } finally {
+        cleanup();
       }
-      throw new AiProviderError('AI_PROVIDER_ERROR', 'Failed to reach Gemini API.', { cause: err });
-    } finally {
-      cleanup();
     }
+
+    throw new AiProviderError('AI_PROVIDER_ERROR', 'Gemini API request failed after retries.');
   }
 
   async *streamText(request: AiGenerateRequest): AsyncIterable<AiStreamChunk> {
