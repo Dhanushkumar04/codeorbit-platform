@@ -15,7 +15,7 @@ export interface AiEnvConfig {
 }
 
 const DEFAULT_MODELS: Record<AiProviderName, string> = {
-  gemini: 'gemini-2.5-flash',
+  gemini: 'gemini-3.5-flash-lite',
   openai: 'gpt-4o-mini',
   compatible: 'gpt-4o-mini',
 };
