@@ -310,6 +310,8 @@ export function AiLabWorkspaceClient({ initialSessionId }: { initialSessionId?: 
                   original={code}
                   modified={pendingCode}
                   theme="vs-dark"
+                  keepCurrentOriginalModel={true}
+                  keepCurrentModifiedModel={true}
                   options={{ readOnly: true, minimap: { enabled: false } }}
                 />
               </div>
