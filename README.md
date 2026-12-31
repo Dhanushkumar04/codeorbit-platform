@@ -1,30 +1,94 @@
-# CodeOrbit — Programming Education Platform
+# CodeOrbit
 
-Independent Programiz-inspired programming education platform built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **Monaco Editor**.
+### All-in-One Interactive Programming & Learning Platform
 
-## Current Milestone: Phase 9 — Programming Reference + Public Homepage + Tutorial Platform + 4 Coding Workspaces
-- **Programming Reference (`/reference`, `/reference/[language]/[slug]`):** 125 searchable reference entries across Python (`35`), JavaScript (`30`), C (`20`), C++ (`20`), and Java (`20`) with syntax, parameter tables, return values, runnable Judge0 examples, Visualizer handoff (Python/JS), and tutorial cross-links.
-- **Public Homepage (`/`):** Responsive landing page, sticky header with mobile drawer, Light/Dark theme toggle, 5 tool showcase cards, 5 tutorial tracks, 5 reference cards, 10-language compiler directory, and SEO metadata.
-- **Tutorial Platform (`/learn`, `/learn/[language]/[slug]`):** 62 lessons across Python (`25`), C (`9`), C++ (`9`), Java (`9`), and JavaScript (`10`) with live search, local progress tracking, runnable examples, and Visualizer handoff.
-- **Programming Console (`/compiler/[language]`):** Python (`3.12.5`), C (`GCC 14.1.0`), C++ (`G++ 14.1.0`), Java (`OpenJDK 13.0.1`), JavaScript (`Node.js 22.08.0`), PHP (`8.3.11`), TypeScript (`5.6.2`), C# (`Mono 6.6.0.161`), Go (`1.23.5`), Rust (`1.85.0`).
-- **SQL Online IDE (`/sql`):** 3-pane SQLite 3 workspace with Database Explorer, 5-table sample DB, Monaco SQL autocomplete, multi-statement execution, and per-session isolation.
-- **Multi-File Web Playground (`/playground/web` & `/playground/web/project/[id]`):** Nested file explorer, multi-tab Monaco editor, 5 multi-file templates, ZIP import/export, SQLite project persistence, shareable read-only/private URLs, `sandbox="allow-scripts"` preview, and validated `postMessage` console.
-- **Code Visualizer (`/visualizer`):** Step-by-step Python (`sys.settrace`) and JavaScript (`acorn` AST) execution visualizer with Play/Pause, Step Over/Into/Out/Back, Variable Inspector, Call Stack, Timeline, and 10+10 beginner examples.
-- **Execution Engine:** Server-side proxy (`POST /api/execute`) backed by isolated Judge0 CE sandboxes (`https://ce.judge0.com` by default).
-- **Features:** Monaco Editor, Light/Dark theme, font size/tab/word-wrap/minimap settings, sample programs, custom `stdin`, `stdout`/`stderr`/compiler diagnostics, execution time & memory, Stop/Reset/Copy/Download, horizontal/vertical split, and fullscreen mode.
+CodeOrbit is a full-stack programming platform that combines online coding, interactive tutorials, code visualization, AI-powered assistance, and collaborative learning tools in one place.
 
-## Quick Start
-```powershell
+Built with **Next.js, React, TypeScript, Tailwind CSS, and Monaco Editor**, it provides an integrated environment for developers, students, and educators to learn, practice, and build.
+
+## Key Features
+
+- **Multi-Language Compiler:** Write and execute code in 10 programming languages with custom input, compiler diagnostics, and execution metrics.
+- **SQL Online IDE:** SQLite workspace with database explorer, SQL autocomplete, and multi-statement execution.
+- **Web Playground:** Multi-file web editor with live preview, starter templates, ZIP import/export, and project sharing.
+- **Code Visualizer:** Step-by-step Python and JavaScript execution with variable inspection and call stack visualization.
+- **Interactive Learning:** 62 structured programming lessons across Python, C, C++, Java, and JavaScript.
+- **Programming Reference:** 125 searchable documentation entries with syntax and runnable examples.
+- **AI-Powered Learning:** AI Tutor, AI Lab, and SensAI with Gemini and OpenAI-compatible integrations.
+- **Classroom & Management:** Educator tools, assignments, institutional management, authentication, and admin dashboard.
+- **Practice & Gamification:** Coding challenges, projects, assessments, certificates, rewards, and learning streaks.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Framework | Next.js (App Router) |
+| Frontend | React, TypeScript |
+| Styling | Tailwind CSS |
+| Code Editor | Monaco Editor |
+| Code Execution | Judge0 CE |
+| Database | SQLite |
+| AI Integration | Gemini, OpenAI-compatible APIs |
+| Code Visualization | Acorn, Python sys.settrace |
+| Architecture | Monorepo, npm Workspaces |
+
+## Project Structure
+
+```text
+codeorbit-platform/
+│
+├── apps/
+│   └── web/          # Main Next.js application
+│
+├── docs/             # Project documentation
+│
+├── packages/
+│   ├── ai/           # AI provider integrations
+│   └── shared/       # Shared utilities and modules
+│
+├── scripts/          # Development and utility scripts
+│
+├── .env.example      # Environment variable template
+├── .gitignore
+├── README.md
+├── package.json
+└── package-lock.json
+```
+
+## Getting Started
+
+**Prerequisites:** Node.js 22.x and npm 11.x.
+
+```bash
+# Clone the repository
+git clone https://github.com/Dhanushkumar04/codeorbit-platform.git
+
+# Navigate to the project
+cd codeorbit-platform
+
+# Install dependencies
 npm install
+
+# Start development server
 npm run dev
 ```
-Open `http://localhost:3000` (redirects to `/compiler/python`).
 
-## Scripts
-- `npm run dev` — Start Next.js dev server
-- `npm run build` — Production build
-- `npm run typecheck` — TypeScript check
-- `npm run lint` — ESLint check
-- `npm test` — Vitest unit, API & UI tests
+Open **http://localhost:3000** in your browser.
 
-See `docs/` for Phase 0 REA research and Phase 1 compiler documentation.
+Configure the required environment variables using `.env.example` before running features that depend on external services such as Judge0 and AI providers.
+
+## Developer
+
+**Dhanush Kumar S.**
+
+Computer Science and Engineering Graduate | Full Stack Developer
+
+- **Portfolio:** https://dhanushkumar-cyan.vercel.app/
+- **GitHub:** https://github.com/Dhanushkumar04
+- **LinkedIn:** https://www.linkedin.com/in/dhanush-kumar-s-9b4632275/
+
+---
+
+<p align="center">
+  <b>CodeOrbit – Learn. Code. Visualize. Build.</b>
+</p>
